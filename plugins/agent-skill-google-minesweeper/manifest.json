@@ -1,0 +1,12 @@
+{
+  "id": "scrmux.skill.google-minesweeper",
+  "name": "Skill: Google Minesweeper",
+  "version": "1.0.0",
+  "description": "Teaches MCP Agent the two-step select-then-shovel/flag popup interaction specific to Google Minesweeper.",
+  "author": "scrmux",
+  "category": "agent_skill",
+  "tags": ["agent", "skill", "game", "google-minesweeper"],
+  "scope": "global",
+  "iconPath": "M12 2a1 1 0 0 1 1 1v2.07A7.002 7.002 0 0 1 18.93 11H21a1 1 0 1 1 0 2h-2.07A7.002 7.002 0 0 1 13 18.93V21a1 1 0 1 1-2 0v-2.07A7.002 7.002 0 0 1 5.07 13H3a1 1 0 1 1 0-2h2.07A7.002 7.002 0 0 1 11 5.07V3a1 1 0 0 1 1-1zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1.5 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z",
+  "permissions": []
+}
