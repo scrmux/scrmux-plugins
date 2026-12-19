@@ -151,7 +151,7 @@ declare module '@scrmux/sdk' {
 
     export class PluginPermissionError extends Error {
         readonly pluginId: string;
-        readonly permission: PermissionName;
+        readonly permission: Permission;
         readonly action: string;
         constructor(pluginId: string, permission: PermissionName, action: string);
     }
@@ -491,41 +491,42 @@ declare module '@scrmux/sdk' {
     }
 
     export function definePlugin(definition: PluginDefinition): Readonly<PluginDefinition>;
+
+    export interface AgentToolDefinition {
+        name: string;
+        description: string;
+        parameters?: Record<string, any>;
+    }
+
+    export interface AgentToolResult {
+        content: string;
+        image?: string;
+        isError?: boolean;
+    }
+
+    export type AgentToolExecutor = (
+        args: Record<string, any>,
+        meta: { signal?: AbortSignal }
+    ) => Promise<string | AgentToolResult> | string | AgentToolResult;
+
+    export interface AgentSkillDefinition {
+        name: string;
+        description: string;
+        content: string | ((meta: { signal?: AbortSignal }) => Promise<string> | string);
+    }
+
+    export function registerAgentTool(
+        ctx: PluginContext,
+        tool: AgentToolDefinition,
+        execute: AgentToolExecutor
+    ): () => void;
+
+    export function registerAgentSkill(
+        ctx: PluginContext,
+        skill: AgentSkillDefinition
+    ): () => void;
 }
 
-export interface AgentToolDefinition {
-    name: string;
-    description: string;
-    parameters?: Record<string, any>;
-}
-
-export interface AgentToolResult {
-    content: string;
-    image?: string;
-    isError?: boolean;
-}
-
-export type AgentToolExecutor = (
-    args: Record<string, any>,
-    meta: { signal?: AbortSignal }
-) => Promise<string | AgentToolResult> | string | AgentToolResult;
-
-export interface AgentSkillDefinition {
-    name: string;
-    description: string;
-    content: string | ((meta: { signal?: AbortSignal }) => Promise<string> | string);
-}
-
-export declare function registerAgentTool(
-    ctx: PluginContext,
-    tool: AgentToolDefinition,
-    execute: AgentToolExecutor
-): () => void;
-
-export declare function registerAgentSkill(
-    ctx: PluginContext,
-    skill: AgentSkillDefinition
-): () => void;
 
 declare module '*.css' {
     const content: string;
