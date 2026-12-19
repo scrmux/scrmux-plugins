@@ -133,10 +133,9 @@ declare module '@scrmux/sdk' {
         SYSTEM: 'system';
     }>;
 
-    export type PermissionName = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
+    export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];
 
-    /** 默认授予所有插件的权限（无需在 manifest.permissions 中声明） */
-    export const DEFAULT_GRANTED_PERMISSIONS: ReadonlyArray<PermissionName>;
+    export const DEFAULT_GRANTED_PERMISSIONS: readonly [typeof PERMISSIONS.STORAGE];
 
     export type InputActionValue = (typeof INPUT_ACTION)[keyof typeof INPUT_ACTION];
 
@@ -213,7 +212,7 @@ declare module '@scrmux/sdk' {
         sdkVersion?: string;
         description?: string;
         author?: string;
-        category?: string;
+        category?: 'agent_tool' | 'agent_skill' | 'theme' | (string & {});
         tags?: string[];
         settings?: PluginSettingField[];
         /** 设为 'global' 时在启动阶段常驻挂载，不依赖 capabilities 握手，且断连时不被销毁 */
@@ -230,7 +229,7 @@ declare module '@scrmux/sdk' {
         iconPath?: string;
         toolbarButtons?: ToolbarButtonManifestItem[];
         match?: PluginMatchRule;
-        permissions?: PermissionName[];
+        permissions?: Permission[];
     }
 
     export interface GamepadStatePayload {
@@ -493,6 +492,40 @@ declare module '@scrmux/sdk' {
 
     export function definePlugin(definition: PluginDefinition): Readonly<PluginDefinition>;
 }
+
+export interface AgentToolDefinition {
+    name: string;
+    description: string;
+    parameters?: Record<string, any>;
+}
+
+export interface AgentToolResult {
+    content: string;
+    image?: string;
+    isError?: boolean;
+}
+
+export type AgentToolExecutor = (
+    args: Record<string, any>,
+    meta: { signal?: AbortSignal }
+) => Promise<string | AgentToolResult> | string | AgentToolResult;
+
+export interface AgentSkillDefinition {
+    name: string;
+    description: string;
+    content: string | ((meta: { signal?: AbortSignal }) => Promise<string> | string);
+}
+
+export declare function registerAgentTool(
+    ctx: PluginContext,
+    tool: AgentToolDefinition,
+    execute: AgentToolExecutor
+): () => void;
+
+export declare function registerAgentSkill(
+    ctx: PluginContext,
+    skill: AgentSkillDefinition
+): () => void;
 
 declare module '*.css' {
     const content: string;
