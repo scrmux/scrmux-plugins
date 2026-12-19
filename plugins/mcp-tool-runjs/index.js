@@ -285,6 +285,7 @@ export default definePlugin({
     id: 'scrmux.agent.js-runner',
     name: 'Agent Tool: JS Sandbox Runner',
     version: '1.0.0',
+    sdkVersion: '1.1.1',
     category: 'agent_tool',
     description: 'Lets MCP Agent execute custom JavaScript in an isolated Web Worker with optional screen pixel access.',
     author: 'scrmux',
