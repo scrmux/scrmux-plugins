@@ -159,7 +159,7 @@ async function buildStore() {
             category: manifest.category || 'general',
             tags: Array.isArray(manifest.tags) ? manifest.tags : [],
             icon: manifest.icon || '',
-            exclusiveSlots: manifest.exclusiveSlots || false,
+            exclusiveSlots: manifest.exclusiveSlots || [],
             scope: manifest.scope || 'session',
             iconPath: manifest.iconPath || '',
             match: manifest.match || {},
