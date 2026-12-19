@@ -2,6 +2,7 @@
   "id": "scrmux.agent.template-matcher",
   "name": "Agent Tool: Template Matcher",
   "version": "1.0.0",
+  "sdkVersion": "1.1.1",
   "description": "Adds the scrmux_find_similar tool to MCP Agent to locate all screen regions visually similar to a reference box.",
   "author": "scrmux",
   "category": "agent_tool",
