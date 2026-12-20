@@ -3,11 +3,20 @@
     "name": "Capture Studio",
     "version": "1.0.0",
     "author": "scrmux",
-    "category": "utility",
+    "category": "utilities",
     "description": "UI-free full/region screenshot, WebCodecs MP4 screen recording, and instant replay buffer.",
-    "tags": ["screenshot", "recorder", "replay", "mp4", "webcodecs"],
+    "tags": [
+        "screenshot",
+        "recorder",
+        "replay",
+        "mp4",
+        "webcodecs"
+    ],
     "iconPath": "M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z",
-    "permissions": ["screen", "ui"],
+    "permissions": [
+        "screen",
+        "ui"
+    ],
     "toolbarButtons": [
         {
             "id": "captureStudioBtn",
@@ -23,9 +32,18 @@
             "type": "select",
             "default": "auto",
             "options": [
-                { "label": "Auto (Prefer SR)", "value": "auto" },
-                { "label": "Raw Stream Only", "value": "raw" },
-                { "label": "Super Resolution Only", "value": "sr" }
+                {
+                    "label": "Auto (Prefer SR)",
+                    "value": "auto"
+                },
+                {
+                    "label": "Raw Stream Only",
+                    "value": "raw"
+                },
+                {
+                    "label": "Super Resolution Only",
+                    "value": "sr"
+                }
             ]
         },
         {
@@ -34,8 +52,14 @@
             "type": "select",
             "default": "png",
             "options": [
-                { "label": "PNG (Lossless)", "value": "png" },
-                { "label": "WebP (Smaller)", "value": "webp" }
+                {
+                    "label": "PNG (Lossless)",
+                    "value": "png"
+                },
+                {
+                    "label": "WebP (Smaller)",
+                    "value": "webp"
+                }
             ]
         },
         {
@@ -44,9 +68,18 @@
             "type": "select",
             "default": "preview",
             "options": [
-                { "label": "Show Preview Card", "value": "preview" },
-                { "label": "Auto Download", "value": "download" },
-                { "label": "Auto Copy (HTTPS)", "value": "copy" }
+                {
+                    "label": "Show Preview Card",
+                    "value": "preview"
+                },
+                {
+                    "label": "Auto Download",
+                    "value": "download"
+                },
+                {
+                    "label": "Auto Copy (HTTPS)",
+                    "value": "copy"
+                }
             ]
         },
         {
@@ -55,8 +88,14 @@
             "type": "select",
             "default": 60,
             "options": [
-                { "label": "30 FPS", "value": 30 },
-                { "label": "60 FPS", "value": 60 }
+                {
+                    "label": "30 FPS",
+                    "value": 30
+                },
+                {
+                    "label": "60 FPS",
+                    "value": 60
+                }
             ]
         },
         {
@@ -65,10 +104,22 @@
             "type": "select",
             "default": 8,
             "options": [
-                { "label": "4 Mbps (Light)", "value": 4 },
-                { "label": "8 Mbps (Balanced)", "value": 8 },
-                { "label": "12 Mbps (High)", "value": 12 },
-                { "label": "16 Mbps (Ultra)", "value": 16 }
+                {
+                    "label": "4 Mbps (Light)",
+                    "value": 4
+                },
+                {
+                    "label": "8 Mbps (Balanced)",
+                    "value": 8
+                },
+                {
+                    "label": "12 Mbps (High)",
+                    "value": 12
+                },
+                {
+                    "label": "16 Mbps (Ultra)",
+                    "value": 16
+                }
             ]
         },
         {
@@ -77,9 +128,18 @@
             "type": "select",
             "default": 30,
             "options": [
-                { "label": "15 seconds", "value": 15 },
-                { "label": "30 seconds", "value": 30 },
-                { "label": "60 seconds", "value": 60 }
+                {
+                    "label": "15 seconds",
+                    "value": 15
+                },
+                {
+                    "label": "30 seconds",
+                    "value": 30
+                },
+                {
+                    "label": "60 seconds",
+                    "value": 60
+                }
             ]
         },
         {
@@ -99,8 +159,14 @@
             "type": "select",
             "default": "split",
             "options": [
-                { "label": "Auto-Save & Start New Segment", "value": "split" },
-                { "label": "Keep Single File (Letterbox)", "value": "letterbox" }
+                {
+                    "label": "Auto-Save & Start New Segment",
+                    "value": "split"
+                },
+                {
+                    "label": "Keep Single File (Letterbox)",
+                    "value": "letterbox"
+                }
             ]
         }
     ]
