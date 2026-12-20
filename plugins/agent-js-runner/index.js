@@ -132,7 +132,7 @@ export default definePlugin({
             {
                 name: 'scrmux_run_js',
                 description:
-                    'Execute custom async JavaScript in an isolated Web Worker (`await`, `return`, `console.log`). Set `with_screen: true` to inject `screen` (ALL coords are normalized 0-1000, directly usable in click/drag/finger tools): ' +
+                    'Execute custom async JavaScript in an isolated Web Worker (`await`, `return`, `console.log`). Set `with_screen: true` to inject `screen` (ALL coords are normalized 0-1000, directly usable in click/drag/mouse/finger/curve tools): ' +
                     '`getPixel(x, y)` -> `{x,y,r,g,b,a,hex}`; ' +
                     '`getRegionAvgColor(x1,y1,x2,y2)` -> `{r,g,b,hex,count}`; ' +
                     '`findColorBlobs({color?, tolerance?, predicate?(r,g,b,x,y), region?, step?, mergeRadius?, minCount?, maxBlobs?})` -> sorted `[{x,y,box:{x1,y1,x2,y2},count,avgColor:{r,g,b,hex}}]`; ' +
