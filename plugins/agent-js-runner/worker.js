@@ -105,7 +105,7 @@ function createScreenHelper(screenPayload) {
 
     const toNormX = (px) => (rawWidth > 1 ? Number(((clamp(px, 0, rawWidth - 1) / (rawWidth - 1)) * 1000).toFixed(1)) : 0);
     const toNormY = (py) => (rawHeight > 1 ? Number(((clamp(py, 0, rawHeight - 1) / (rawHeight - 1)) * 1000).toFixed(1)) : 0);
-    const toNorm = (px, py) => ({ x: toNormX(Number(px) || 0), y: toNormY(Number(py) || 0) });
+    // const toNorm = (px, py) => ({ x: toNormX(Number(px) || 0), y: toNormY(Number(py) || 0) });
 
     const resolveRawRegion = (region) => {
         const nx1 = clamp(Number(region?.x1 ?? 0), 0, 1000);
@@ -140,11 +140,11 @@ function createScreenHelper(screenPayload) {
     };
 
     return Object.freeze({
-        rawWidth,
-        rawHeight,
-        data,
-        toRaw,
-        toNorm,
+        // rawWidth,
+        // rawHeight,
+        // data,
+        // toRaw,
+        // toNorm,
         rgbToHsl,
 
         /** 输入输出统一为 0-1000 归一化坐标，返回 { x, y, r, g, b, a, hex } */

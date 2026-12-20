@@ -133,14 +133,14 @@ export default definePlugin({
                 name: 'scrmux_run_js',
                 description:
                     'Execute custom async JavaScript in an isolated Web Worker (`await`, `return`, `console.log`). ' +
-                    'Set `with_screen: true` to inject the `screen` object (when `with_screen` is false, `screen` is `null`; ALL coordinates below are normalized 0-1000, directly usable in click/drag/mouse/finger/curve tools): ' +
+                    'Set `with_screen: true` to inject the `screen` object (`null` when false). ' +
+                    'Every `screen.*` input and output uses normalized 0-1000 coordinates directly compatible with click/drag/mouse/finger/curve tools: ' +
                     '`screen.getPixel(x, y)` -> `{x,y,r,g,b,a,hex}`; ' +
                     '`screen.getRegionAvgColor(x1,y1,x2,y2)` -> `{r,g,b,hex,count}`; ' +
                     '`screen.findColorBlobs({color?, tolerance?, predicate?(r,g,b,x,y), region?, step?, mergeRadius?, minCount?, maxBlobs?})` -> `[{x,y,box:{x1,y1,x2,y2},count,avgColor:{r,g,b,hex}}]`; ' +
                     '`screen.clusterColors({region?, k?, step?})` -> `[{r,g,b,hex,ratio,count}]`; ' +
                     '`screen.renderAscii({region?, cols?, rows?, color?, tolerance?, predicate?})` -> ASCII string; ' +
-                    '`screen.rgbToHsl(r,g,b)` -> `{h,s,l}`. ' +
-                    'Raw buffer: `screen.data`, `screen.rawWidth`, `screen.rawHeight`, `screen.toRaw(x,y)`, `screen.toNorm(px,py)`.',
+                    '`screen.rgbToHsl(r,g,b)` -> `{h,s,l}`.',
                 parameters: {
                     type: 'object',
                     properties: {
