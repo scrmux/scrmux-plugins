@@ -2,7 +2,6 @@
   "id": "scrmux.community.virtual-keyboard",
   "name": "Virtual Keyboard",
   "version": "1.0.0",
-  "sdkVersion": "1.0.1",
   "description": "On-screen virtual keyboard with sticky modifiers, multi-touch chord input, key repeat, and Main / Fn / Numpad layouts for touch or keyboard-less devices.",
   "author": "scrmux",
   "category": "input",
