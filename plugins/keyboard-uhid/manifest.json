@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Kernel-level UHID HID keyboard forwarding for Android with full modifier and F1-F12 support.",
   "author": "scrmux",
-  "category": "utilities",
+  "category": "input",
   "entry": "./index.js",
   "iconPath": "M11 9V6a3 3 0 0 1 3-3h2a1 1 0 0 0 1-1h2a3 3 0 0 1-3 3h-2a1 1 0 0 0-1 1v3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h7zM5 11v2h2v-2H5zm3 0v2h2v-2H8zm3 0v2h2v-2h-2zm3 0v2h2v-2h-2zm3 0v2h2v-2h-2zM5 14v2h2v-2H5zm3 0v2h2v-2H8zm3 0v2h2v-2h-2zm3 0v2h2v-2h-2zm3 0v2h2v-2h-2zM5 17v2h2v-2H5zm3 0v2h8v-2H8zm9 0v2h2v-2h-2z",
   "match": {
