@@ -201,6 +201,8 @@ npm run build       # Bundle plugins into dist/ and generate registry.json
 npm run preview     # Start local static server (defaults to http://localhost:4173)
 ```
 
+Import a local file with `?raw` (for example, `import source from './worker.js?raw'`) to inline its UTF-8 contents as a string in the plugin bundle. Inlined contents are covered by the bundle's registry integrity hash.
+
 ### 2. Live-Load in the scrmux Client
 
 1. Open a `scrmux` remote control session and connect to a device.
