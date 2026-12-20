@@ -49,10 +49,10 @@
       "key": "opacity",
       "label": "Opacity (0.3 - 1.0)",
       "type": "number",
-      "default": 0.92,
+      "default": 0.90,
       "min": 0.3,
       "max": 1,
-      "step": 0.05
+      "step": 0.01
     },
     {
       "key": "scale",
@@ -61,7 +61,7 @@
       "default": 1,
       "min": 0.7,
       "max": 1.4,
-      "step": 0.05
+      "step": 0.01
     },
     {
       "key": "defaultLayout",
