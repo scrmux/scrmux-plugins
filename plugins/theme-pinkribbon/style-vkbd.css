@@ -1,0 +1,250 @@
+/* =========================================================================
+   Pink Ribbon Override: Virtual Keyboard (vkbd)
+   ========================================================================= */
+
+#screen-container .scrmux-vkbd-panel {
+    --vkbd-bg: linear-gradient(180deg, rgba(255, 250, 253, 0.96) 0%, rgba(255, 234, 242, 0.96) 100%);
+    --vkbd-border: #bfa3a7;
+    --vkbd-key-bg: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%);
+    --vkbd-key-hover: linear-gradient(180deg, #fff8fb 0%, #ffe8f1 100%);
+    --vkbd-key-fn-bg: linear-gradient(180deg, #fff0f6 0%, #ffe0ec 100%);
+    --vkbd-key-text: #7d5c61;
+    --vkbd-key-sub: #b09297;
+    --vkbd-accent: #ff85b3;
+    --vkbd-lock: #68d391;
+
+    padding: 10px 10px 11px;
+    border-radius: 20px;
+    border: 2px solid var(--vkbd-border);
+    background:
+        radial-gradient(circle, rgba(255, 194, 216, 0.28) 2px, transparent 2.5px) 0 0 / 26px 26px,
+        radial-gradient(circle, rgba(255, 255, 255, 0.72) 2.2px, transparent 2.8px) 13px 13px / 26px 26px,
+        var(--vkbd-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 14px 34px rgba(191, 163, 167, 0.38);
+    color: var(--vkbd-key-text);
+    font-family: "Hiragino Maru Gothic ProN", "Quicksand", "Nunito", "PingFang SC", "Microsoft YaHei", rounded, sans-serif;
+}
+
+#screen-container .scrmux-vkbd-panel.is-dragging {
+    box-shadow:
+        0 0 0 3px #ffffff,
+        0 18px 40px rgba(184, 154, 158, 0.48);
+}
+
+/* 顶部拖拽栏与虚线花边分隔 */
+#screen-container .scrmux-vkbd-header {
+    margin-bottom: 9px;
+    padding: 0 4px 8px;
+    border-bottom: 1.5px dashed rgba(191, 163, 167, 0.48);
+}
+
+/* 布局切换胶囊标签 */
+#screen-container .scrmux-vkbd-tabs {
+    gap: 5px;
+}
+
+#screen-container .scrmux-vkbd-tab {
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(191, 163, 167, 0.38);
+    background: rgba(255, 255, 255, 0.85);
+    color: #96777c;
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 5px rgba(191, 163, 167, 0.14);
+}
+
+#screen-container .scrmux-vkbd-tab:hover {
+    background: #fff0f6;
+    border-color: #bfa3a7;
+    color: #7d5c61;
+}
+
+#screen-container .scrmux-vkbd-tab.is-active {
+    background: linear-gradient(180deg, #ffe0ec 0%, #ffc8dc 100%);
+    border-color: #b89a9e;
+    color: #6e4d53;
+    box-shadow:
+        0 0 0 2px #ffffff,
+        0 3px 8px rgba(191, 163, 167, 0.28);
+}
+
+/* 中间修饰键状态徽章 */
+#screen-container .scrmux-vkbd-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8c6b70;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+#screen-container .scrmux-vkbd-status:not(:empty) {
+    flex: 0 1 auto;
+    margin: 0 auto;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(191, 163, 167, 0.4);
+    box-shadow: 0 2px 6px rgba(191, 163, 167, 0.14);
+}
+
+#screen-container .scrmux-vkbd-status:not(:empty)::before {
+    content: "✦";
+    margin-right: 5px;
+    color: #ff9ec7;
+    font-size: 11px;
+    line-height: 1;
+}
+
+/* 右上角圆形小按钮（与终端标题栏按钮保持一致） */
+#screen-container .scrmux-vkbd-actions {
+    gap: 6px;
+}
+
+#screen-container .scrmux-vkbd-action-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(191, 163, 167, 0.45);
+    background: rgba(255, 255, 255, 0.88);
+    color: #8c6b70;
+    box-shadow: 0 2px 5px rgba(191, 163, 167, 0.16);
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+#screen-container .scrmux-vkbd-action-btn:hover {
+    background: #ffd6e6;
+    border-color: #bfa3a7;
+    color: #6e4d53;
+}
+
+#screen-container .scrmux-vkbd-action-btn:active {
+    transform: scale(0.94);
+}
+
+#screen-container .scrmux-vkbd-close-btn:hover {
+    background: #ffb3c6;
+    border-color: #b88992;
+    color: #633c44;
+}
+
+/* 键帽：奶油立体键帽质感 */
+#screen-container .scrmux-vkbd-key {
+    border-radius: 10px;
+    border: 1.5px solid #d5bcc0;
+    background: var(--vkbd-key-bg);
+    color: var(--vkbd-key-text);
+    font-family: inherit;
+    font-weight: 700;
+    box-shadow:
+        0 2px 0 #d5bcc0,
+        0 3px 7px rgba(191, 163, 167, 0.16);
+    transition: transform 0.05s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.06s ease;
+}
+
+/* 功能键 / 修饰键 */
+#screen-container .scrmux-vkbd-key--fn {
+    background: var(--vkbd-key-fn-bg);
+    border-color: #cbb0b5;
+    color: #846268;
+    box-shadow:
+        0 2px 0 #cbb0b5,
+        0 3px 6px rgba(191, 163, 167, 0.14);
+}
+
+/* 回车键轻微丝带粉点缀 */
+#screen-container .scrmux-vkbd-key[data-code="Enter"],
+#screen-container .scrmux-vkbd-key[data-code="NumpadEnter"] {
+    background: linear-gradient(180deg, #ffe3ee 0%, #ffd0e2 100%);
+    border-color: #c2a0a7;
+    color: #724e55;
+    box-shadow:
+        0 2px 0 #c2a0a7,
+        0 3px 7px rgba(191, 163, 167, 0.2);
+}
+
+#screen-container .scrmux-vkbd-key:hover {
+    background: var(--vkbd-key-hover);
+    border-color: #bfa3a7;
+}
+
+#screen-container .scrmux-vkbd-key--fn:hover {
+    background: linear-gradient(180deg, #ffe6f0 0%, #ffd3e3 100%);
+    border-color: #b89a9e;
+}
+
+/* 按下反馈：键帽下沉并收起底边阴影 */
+#screen-container .scrmux-vkbd-key.is-pressed {
+    background: linear-gradient(180deg, #ffc8dc 0%, #ffb5d0 100%);
+    border-color: #b88992;
+    color: #633c44;
+    transform: translateY(2px);
+    box-shadow:
+        0 0 0 #c2a0a7,
+        inset 0 1px 3px rgba(154, 110, 120, 0.24);
+}
+
+/* 单次粘滞修饰键（Latched） */
+#screen-container .scrmux-vkbd-key.is-latched {
+    background: linear-gradient(180deg, #ffe0ec 0%, #ffc4da 100%);
+    border-color: #e68cb0;
+    color: #6b454d;
+    box-shadow:
+        0 2px 0 #d49bb0,
+        0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+/* 双击锁定修饰键 / CapsLock / NumLock（Locked） */
+#screen-container .scrmux-vkbd-key.is-locked {
+    background: linear-gradient(180deg, #eefcf3 0%, #d4f5e0 100%);
+    border-color: #68d391;
+    color: #366a4b;
+    box-shadow:
+        0 2px 0 #8ad9a7,
+        0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+#screen-container .scrmux-vkbd-key.is-latched::after,
+#screen-container .scrmux-vkbd-key.is-locked::after {
+    top: 4px;
+    right: 5px;
+    width: 6px;
+    height: 6px;
+    box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+#screen-container .scrmux-vkbd-key.is-latched::after {
+    background: #ff7eb3;
+}
+
+#screen-container .scrmux-vkbd-key.is-locked::after {
+    background: #68d391;
+}
+
+#screen-container .scrmux-vkbd-key-sub {
+    top: 2px;
+    left: 5px;
+    color: var(--vkbd-key-sub);
+    font-weight: 700;
+}
+
+#screen-container .scrmux-vkbd-key.is-pressed .scrmux-vkbd-key-sub {
+    color: #8c5c66;
+}
+
+@media (max-width: 640px) {
+    #screen-container .scrmux-vkbd-panel {
+        padding: 7px 7px 8px;
+        border-radius: 16px;
+    }
+
+    #screen-container .scrmux-vkbd-key {
+        border-radius: 7px;
+    }
+}
