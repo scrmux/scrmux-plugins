@@ -134,7 +134,7 @@ async function buildStore() {
             entryPoints: [entryFile],
             bundle: true,
             format: 'esm',
-            target: ['es2022'],
+            target: ['esnext'],
             minify: true,
             sourcemap: false,
             outfile: outFile,
