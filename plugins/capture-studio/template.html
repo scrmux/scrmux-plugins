@@ -1,0 +1,141 @@
+<!-- plugins/capture-studio/template.html -->
+
+<!-- 1. 工具栏主控浮层 -->
+<template id="tpl-cap-popover">
+    <div class="scrmux-cap-popover" role="dialog" aria-label="Capture Studio">
+        <div class="scrmux-cap-pop-header">
+            <span class="scrmux-cap-pop-title">Capture Studio</span>
+            <span class="scrmux-cap-badge" data-cap-field="engineBadge">WebCodecs</span>
+        </div>
+
+        <!-- 截图区 -->
+        <div class="scrmux-cap-section">
+            <div class="scrmux-cap-section-label">Screenshot</div>
+            <div class="scrmux-cap-row">
+                <button type="button" class="scrmux-cap-btn" data-cap-action="shot-full">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M4 4h3l2-2h6l2 2h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" />
+                    </svg>
+                    <span>Full Frame</span>
+                </button>
+                <button type="button" class="scrmux-cap-btn" data-cap-action="shot-region">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M17 15h2V7c0-1.1-.9-2-2-2H9v2h8v8zM7 17V1H5v4H1v2h4v10c0 1.1.9 2 2 2h10v4h2v-4h4v-2H7z" />
+                    </svg>
+                    <span>Region</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 录屏区 -->
+        <div class="scrmux-cap-section">
+            <div class="scrmux-cap-section-header">
+                <span class="scrmux-cap-section-label">Recording</span>
+                <span class="scrmux-cap-meta" data-cap-field="recMeta">Idle</span>
+            </div>
+            <div class="scrmux-cap-row" data-cap-el="recIdleRow">
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--danger" data-cap-action="rec-start">
+                    <span class="scrmux-cap-dot scrmux-cap-dot--red" aria-hidden="true"></span>
+                    <span>Start Recording</span>
+                </button>
+            </div>
+            <div class="scrmux-cap-row" data-cap-el="recActiveRow" hidden>
+                <button type="button" class="scrmux-cap-btn" data-cap-action="rec-pause" data-cap-field="pauseBtn">
+                    Pause
+                </button>
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--danger" data-cap-action="rec-stop">
+                    Stop &amp; Save
+                </button>
+            </div>
+        </div>
+
+        <!-- 瞬时回放区 -->
+        <div class="scrmux-cap-section">
+            <div class="scrmux-cap-section-header">
+                <span class="scrmux-cap-section-label">Instant Replay</span>
+                <span class="scrmux-cap-meta" data-cap-field="replayMeta">Off</span>
+            </div>
+            <div class="scrmux-cap-row">
+                <button type="button" class="scrmux-cap-btn" data-cap-action="replay-toggle" data-cap-field="replayToggleBtn">
+                    Enable Buffer
+                </button>
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--primary" data-cap-action="replay-save" data-cap-field="replaySaveBtn" disabled>
+                    Save Replay
+                </button>
+            </div>
+            <div class="scrmux-cap-hint" data-cap-field="replayHint" hidden>
+                Requires HTTPS (Secure Context) for WebCodecs replay buffer.
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- 2. 屏幕角落极简状态胶囊（录屏计时 / 回放缓冲快捷保存） -->
+<template id="tpl-cap-hud-pill">
+    <div class="scrmux-cap-hud" hidden>
+        <div class="scrmux-cap-pill scrmux-cap-pill--rec" data-cap-el="recPill" hidden>
+            <span class="scrmux-cap-dot scrmux-cap-dot--red scrmux-cap-dot--pulse" data-cap-el="recDot"></span>
+            <span class="scrmux-cap-pill-time" data-cap-field="pillTime">00:00</span>
+            <span class="scrmux-cap-pill-size" data-cap-field="pillSize">0 MB</span>
+            <button type="button" class="scrmux-cap-pill-btn" data-cap-action="pill-pause" title="Pause / Resume" aria-label="Pause or Resume">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+                </svg>
+            </button>
+            <button type="button" class="scrmux-cap-pill-btn scrmux-cap-pill-btn--stop" data-cap-action="pill-stop" title="Stop Recording" aria-label="Stop Recording">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M6 6h12v12H6z" />
+                </svg>
+            </button>
+        </div>
+
+        <button type="button" class="scrmux-cap-pill scrmux-cap-pill--replay" data-cap-el="replayPill" data-cap-action="pill-save-replay" title="Save Instant Replay" hidden>
+            <span class="scrmux-cap-dot scrmux-cap-dot--cyan"></span>
+            <span>Replay</span>
+            <span class="scrmux-cap-pill-time" data-cap-field="replayPillTime">0s</span>
+        </button>
+    </div>
+</template>
+
+<!-- 3. 拖拽框选区域截图层 -->
+<template id="tpl-cap-region-selector">
+    <div class="scrmux-cap-region" role="application" aria-label="Select screenshot region">
+        <div class="scrmux-cap-region-dim" data-cap-el="idleDim"></div>
+        <div class="scrmux-cap-region-box" data-cap-el="box" hidden>
+            <div class="scrmux-cap-region-size" data-cap-field="sizeLabel">0 × 0</div>
+        </div>
+        <div class="scrmux-cap-region-tip">
+            <span>Drag to select region · Esc to cancel</span>
+            <button type="button" class="scrmux-cap-region-cancel" data-cap-action="cancel">Cancel</button>
+        </div>
+    </div>
+</template>
+
+<!-- 4. 截图 / 录屏完成预览卡片 -->
+<template id="tpl-cap-preview-toast">
+    <div class="scrmux-cap-toast" role="status" aria-live="polite">
+        <div class="scrmux-cap-toast-thumb" data-cap-el="thumbBox">
+            <img class="scrmux-cap-toast-img" data-cap-el="thumbImg" alt="Capture preview" hidden />
+            <div class="scrmux-cap-toast-video-icon" data-cap-el="videoIcon" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                </svg>
+            </div>
+        </div>
+        <div class="scrmux-cap-toast-body">
+            <div class="scrmux-cap-toast-title" data-cap-field="title">Screenshot Saved</div>
+            <div class="scrmux-cap-toast-meta" data-cap-field="meta">1920 × 1080 · 420 KB</div>
+            <div class="scrmux-cap-toast-actions">
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--sm scrmux-cap-btn--primary" data-cap-action="copy">
+                    Copy
+                </button>
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--sm" data-cap-action="download">
+                    Download
+                </button>
+                <button type="button" class="scrmux-cap-btn scrmux-cap-btn--sm scrmux-cap-btn--ghost" data-cap-action="close" aria-label="Close">
+                    ✕
+                </button>
+            </div>
+        </div>
+    </div>
+</template>

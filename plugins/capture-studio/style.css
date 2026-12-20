@@ -1,0 +1,530 @@
+/* plugins/capture-studio/style.css */
+
+.scrmux-cap-overlay {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #f1f5f9;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* =========================================================================
+ * 工具栏按钮三态状态角标（录制 / 暂停 / 瞬时回放）
+ * ========================================================================= */
+
+.scrmux-tb-btn.scrmux-cap-btn--recording,
+.scrmux-tb-btn.scrmux-cap-btn--paused,
+.scrmux-tb-btn.scrmux-cap-btn--replay {
+    position: relative;
+}
+
+.scrmux-tb-btn.scrmux-cap-btn--recording::after,
+.scrmux-tb-btn.scrmux-cap-btn--paused::after,
+.scrmux-tb-btn.scrmux-cap-btn--replay::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    pointer-events: none;
+}
+
+.scrmux-tb-btn.scrmux-cap-btn--recording::after {
+    background: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+    animation: scrmux-cap-pulse 1.2s ease-in-out infinite;
+}
+
+.scrmux-tb-btn.scrmux-cap-btn--paused::after {
+    background: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.scrmux-tb-btn.scrmux-cap-btn--replay::after {
+    background: #22d3ee;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.3);
+}
+
+@keyframes scrmux-cap-pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.82);
+    }
+}
+
+/* =========================================================================
+ * 通用按钮与状态点
+ * ========================================================================= */
+
+.scrmux-cap-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    min-height: 32px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #f8fafc;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+}
+
+.scrmux-cap-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.scrmux-cap-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.scrmux-cap-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.scrmux-cap-btn--primary {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.42);
+    color: #e0f2fe;
+}
+
+.scrmux-cap-btn--primary:hover:not(:disabled) {
+    background: rgba(56, 189, 248, 0.32);
+}
+
+.scrmux-cap-btn--danger {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fee2e2;
+}
+
+.scrmux-cap-btn--danger:hover:not(:disabled) {
+    background: rgba(239, 68, 68, 0.34);
+}
+
+.scrmux-cap-btn--ghost {
+    flex: 0 0 auto;
+    padding: 4px 8px;
+    background: transparent;
+    border-color: transparent;
+    color: #94a3b8;
+}
+
+.scrmux-cap-btn--ghost:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+}
+
+.scrmux-cap-btn--sm {
+    min-height: 26px;
+    padding: 4px 9px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+.scrmux-cap-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.scrmux-cap-dot--red {
+    background: #ef4444;
+}
+
+.scrmux-cap-dot--amber {
+    background: #f59e0b;
+}
+
+.scrmux-cap-dot--cyan {
+    background: #22d3ee;
+}
+
+.scrmux-cap-dot--pulse {
+    animation: scrmux-cap-pulse 1.1s ease-in-out infinite;
+}
+
+/* =========================================================================
+ * 主控浮层（Popover）
+ * ========================================================================= */
+
+.scrmux-cap-popover {
+    position: fixed;
+    z-index: 40;
+    width: 264px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(18, 21, 28, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+    box-sizing: border-box;
+}
+
+.scrmux-cap-popover[hidden] {
+    display: none;
+}
+
+.scrmux-cap-pop-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scrmux-cap-pop-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.scrmux-cap-badge {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.scrmux-cap-badge--fallback {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: rgba(245, 158, 11, 0.36);
+    color: #fcd34d;
+}
+
+.scrmux-cap-section + .scrmux-cap-section {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scrmux-cap-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.scrmux-cap-section-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.scrmux-cap-section-header .scrmux-cap-section-label {
+    margin-bottom: 0;
+}
+
+.scrmux-cap-meta {
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: #cbd5e1;
+}
+
+.scrmux-cap-row {
+    display: flex;
+    gap: 8px;
+}
+
+.scrmux-cap-row[hidden] {
+    display: none;
+}
+
+.scrmux-cap-hint {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #fbbf24;
+}
+
+/* =========================================================================
+ * 角落极简状态胶囊（HUD Pill）
+ * ========================================================================= */
+
+.scrmux-cap-hud {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+.scrmux-cap-hud[hidden] {
+    display: none;
+}
+
+.scrmux-cap-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(15, 18, 24, 0.84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f8fafc;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+}
+
+.scrmux-cap-pill[hidden] {
+    display: none;
+}
+
+.scrmux-cap-pill--replay {
+    cursor: pointer;
+    transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.scrmux-cap-pill--replay:hover {
+    background: rgba(34, 211, 238, 0.22);
+    border-color: rgba(34, 211, 238, 0.48);
+}
+
+.scrmux-cap-pill-time {
+    font-weight: 600;
+}
+
+.scrmux-cap-pill-size {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.scrmux-cap-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    cursor: pointer;
+    transition: background 0.14s ease;
+}
+
+.scrmux-cap-pill-btn svg {
+    width: 13px;
+    height: 13px;
+}
+
+.scrmux-cap-pill-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.scrmux-cap-pill-btn--stop {
+    background: rgba(239, 68, 68, 0.3);
+    color: #fecaca;
+}
+
+.scrmux-cap-pill-btn--stop:hover {
+    background: rgba(239, 68, 68, 0.52);
+}
+
+/* =========================================================================
+ * 拖拽框选区域截图层
+ * ========================================================================= */
+
+.scrmux-cap-region {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    cursor: crosshair;
+    pointer-events: auto;
+    touch-action: none;
+}
+
+.scrmux-cap-region-dim {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+}
+
+.scrmux-cap-region-box {
+    position: fixed;
+    border: 1.5px solid #38bdf8;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.scrmux-cap-region-size {
+    position: absolute;
+    left: 0;
+    top: -28px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.9);
+    color: #e0f2fe;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.scrmux-cap-region-tip {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(15, 18, 24, 0.88);
+    backdrop-filter: blur(10px);
+    color: #f1f5f9;
+    font-size: 12px;
+    pointer-events: auto;
+}
+
+.scrmux-cap-region-cancel {
+    padding: 2px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.scrmux-cap-region-cancel:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================================================
+ * 预览卡片（Preview Toast）
+ * ========================================================================= */
+
+.scrmux-cap-toast {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(340px, calc(100vw - 32px));
+    padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(18, 21, 28, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+    animation: scrmux-cap-slide-in 0.18s ease-out;
+}
+
+@keyframes scrmux-cap-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.scrmux-cap-toast-thumb {
+    width: 64px;
+    height: 48px;
+    border-radius: 7px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.scrmux-cap-toast-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.scrmux-cap-toast-img[hidden] {
+    display: none;
+}
+
+.scrmux-cap-toast-video-icon {
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scrmux-cap-toast-video-icon[hidden] {
+    display: none;
+}
+
+.scrmux-cap-toast-video-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.scrmux-cap-toast-body {
+    min-width: 0;
+    flex: 1;
+}
+
+.scrmux-cap-toast-title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scrmux-cap-toast-meta {
+    margin: 2px 0 7px;
+    font-size: 11px;
+    color: #94a3b8;
+    font-variant-numeric: tabular-nums;
+}
+
+.scrmux-cap-toast-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
