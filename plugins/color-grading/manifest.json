@@ -1,0 +1,101 @@
+{
+    "id": "scrmux.official.color-grading",
+    "name": "Color Grading & Eye Care",
+    "version": "1.0.0",
+    "description": "Zero-overhead CSS filter presets and fine-tuning for eye care at night, Limited RGB contrast recovery, dark game scenes, and inverted document reading.",
+    "author": "scrmux",
+    "category": "display",
+    "tags": ["color", "filter", "eye-care", "night", "contrast", "display"],
+    "permissions": ["ui"],
+    "iconPath": "M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
+    "toolbarButtons": [
+        {
+            "id": "colorGradingBtn",
+            "title": "Color Grading & Eye Care",
+            "iconPath": "M12 3a9 9 0 0 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z",
+            "toggle": true
+        }
+    ],
+    "settings": [
+        {
+            "key": "enabled",
+            "type": "boolean",
+            "label": "Enable Color Filter",
+            "description": "Apply the active color grading preset to the remote stream canvas.",
+            "default": true
+        },
+        {
+            "key": "preset",
+            "type": "select",
+            "label": "Active Preset",
+            "default": "normal",
+            "options": [
+                { "value": "normal", "label": "Normal (Original)" },
+                { "value": "night_care", "label": "Night Eye Care" },
+                { "value": "limited_rgb", "label": "Limited RGB Fix" },
+                { "value": "shadow_boost", "label": "Dark Scene Boost" },
+                { "value": "invert_read", "label": "Invert Reading" },
+                { "value": "paper_mono", "label": "E-Ink Grayscale" },
+                { "value": "custom", "label": "Custom" }
+            ]
+        },
+        {
+            "key": "brightness",
+            "type": "number",
+            "label": "Brightness (0.3 – 1.8)",
+            "default": 1,
+            "min": 0.3,
+            "max": 1.8,
+            "step": 0.01
+        },
+        {
+            "key": "contrast",
+            "type": "number",
+            "label": "Contrast (0.5 – 2.0)",
+            "default": 1,
+            "min": 0.5,
+            "max": 2,
+            "step": 0.01
+        },
+        {
+            "key": "saturate",
+            "type": "number",
+            "label": "Saturation (0 – 2.2)",
+            "default": 1,
+            "min": 0,
+            "max": 2.2,
+            "step": 0.01
+        },
+        {
+            "key": "warmth",
+            "type": "number",
+            "label": "Warm Amber Tint (0 – 0.65)",
+            "description": "Blended with multiply mode so letterbox black bars stay pure black.",
+            "default": 0,
+            "min": 0,
+            "max": 0.65,
+            "step": 0.01
+        },
+        {
+            "key": "sepia",
+            "type": "number",
+            "label": "Sepia (0 – 1)",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "step": 0.01
+        },
+        {
+            "key": "grayscale",
+            "type": "boolean",
+            "label": "Grayscale Mode",
+            "default": false
+        },
+        {
+            "key": "invert",
+            "type": "boolean",
+            "label": "Invert Colors (with 180° Hue Compensation)",
+            "default": false
+        }
+    ]
+}
