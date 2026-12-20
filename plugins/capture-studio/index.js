@@ -88,6 +88,7 @@ export default {
         const frameSource = new FrameSource(ctx.screen);
 
         const getDeviceLabel = () =>
+            ctx.session.getConfigValue('device_display_name') ||
             ctx.session.getConfigValue('device_id') ||
             ctx.session.getCurrentDeviceUUID() ||
             'remote';
