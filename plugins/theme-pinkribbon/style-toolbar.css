@@ -117,9 +117,12 @@
     filter: drop-shadow(0 0 4px rgba(255, 126, 179, 0.75));
 }
 
-/* .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-sep.scrmux-tb-fold-end {
-    background: transparent;
-    border-color: var(--scrmux-tb-fold-accent, #ff85b3);
-    opacity: 0.9;
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--scrmux-tb-fold-accent, #ff85b3) 45%, transparent));
-} */
+/* 文件夹样式 */
+:root {
+    --scrmux-tb-folder-bg: rgba(255, 244, 247, 0.94);
+    --scrmux-tb-border: rgba(198, 158, 169, 0.55);
+    --scrmux-tb-folder-text: #7c5c64;
+    --scrmux-tb-folder-muted: #8a6870;
+    --scrmux-tb-folder-dot: rgba(138, 104, 112, 0.28);
+    --scrmux-tb-folder-dot-active: #e87aa4;
+}
