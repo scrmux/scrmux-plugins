@@ -1,0 +1,83 @@
+{
+    "id": "scrmux.official.snippets",
+    "name": "Quick Snippets & Clipboard",
+    "version": "1.0.0",
+    "description": "Manage reusable command snippets and text/clipboard history with smart cross-platform routing (TextEvent / Clipboard), auto-Enter, and sensitive masking.",
+    "author": "scrmux",
+    "category": "utility",
+    "tags": ["snippets", "clipboard", "history", "text", "commands"],
+    "permissions": ["ui", "input", "clipboard"],
+    "iconPath": "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",
+    "toolbarButtons": [
+        {
+            "id": "snippetsBtn",
+            "title": "Quick Snippets & Clipboard",
+            "iconPath": "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",
+            "toggle": true
+        }
+    ],
+    "settings": [
+        {
+            "key": "defaultSendMode",
+            "type": "select",
+            "label": "Default Send Mode",
+            "description": "Auto uses TextEvent for single-line ASCII and Clipboard for Unicode/multi-line when supported.",
+            "default": "auto",
+            "options": [
+                { "value": "auto", "label": "Auto (Recommended)" },
+                { "value": "text", "label": "Force TextEvent (Key Typing)" },
+                { "value": "clipboard", "label": "Force Clipboard Paste" }
+            ]
+        },
+        {
+            "key": "recordHistory",
+            "type": "boolean",
+            "label": "Record Sent/Received History",
+            "default": true
+        },
+        {
+            "key": "recordSensitiveHistory",
+            "type": "boolean",
+            "label": "Record Sensitive Items in History",
+            "description": "Keep off to avoid persisting passwords or tokens in history.",
+            "default": false
+        },
+        {
+            "key": "maxHistory",
+            "type": "number",
+            "label": "Max History Entries",
+            "default": 50,
+            "min": 0,
+            "max": 200,
+            "step": 5
+        },
+        {
+            "key": "chunkSize",
+            "type": "number",
+            "label": "TextEvent Chunk Size (chars)",
+            "description": "Split long strings to avoid dropping simulated keystrokes.",
+            "default": 64,
+            "min": 16,
+            "max": 512,
+            "step": 16
+        },
+        {
+            "key": "chunkDelayMs",
+            "type": "number",
+            "label": "Chunk Delay (ms)",
+            "default": 15,
+            "min": 0,
+            "max": 200,
+            "step": 5
+        },
+        {
+            "key": "pasteEnterDelayMs",
+            "type": "number",
+            "label": "Delay Before Auto-Enter After Paste (ms)",
+            "default": 120,
+            "min": 30,
+            "max": 1000,
+            "step": 10
+        }
+    ]
+}

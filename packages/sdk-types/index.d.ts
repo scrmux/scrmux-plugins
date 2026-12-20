@@ -364,6 +364,8 @@ declare module '@scrmux/sdk' {
                 repeat?: number,
                 modifiers?: number
             ): void;
+            sendText(text: string): void;
+            onClipboard(callback: (text: string) => void): () => void;
             /** 需要 'input' 权限 */
             sendTouch(
                 action: InputActionValue,
