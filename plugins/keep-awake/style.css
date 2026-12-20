@@ -1,0 +1,287 @@
+/* plugins/keep-awake/style.css */
+.scrmux-ka-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 30;
+}
+
+.scrmux-ka-panel {
+    position: fixed;
+    top: 16px;
+    right: 68px;
+    width: 288px;
+    max-width: calc(100vw - 24px);
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(20, 22, 28, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    color: #f3f4f6;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    pointer-events: auto;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.scrmux-ka-panel[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .scrmux-ka-panel {
+        top: auto;
+        right: 12px;
+        bottom: 68px;
+        width: calc(100vw - 24px);
+    }
+}
+
+.scrmux-ka-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.scrmux-ka-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.scrmux-ka-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6b7280;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.scrmux-ka-dot.is-active {
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+.scrmux-ka-close {
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scrmux-ka-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+.scrmux-ka-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.scrmux-ka-timer-label {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.scrmux-ka-timer-value {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+}
+
+.scrmux-ka-toggle-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #3b82f6;
+    color: #ffffff;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.scrmux-ka-toggle-btn:hover {
+    background: #2563eb;
+}
+
+.scrmux-ka-toggle-btn.is-active {
+    background: #ef4444;
+}
+
+.scrmux-ka-toggle-btn.is-active:hover {
+    background: #dc2626;
+}
+
+.scrmux-ka-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.scrmux-ka-pill {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d1d5db;
+}
+
+.scrmux-ka-pill[data-state="active"] {
+    background: rgba(34, 197, 94, 0.18);
+    color: #86efac;
+}
+
+.scrmux-ka-pill[data-state="suspended"] {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+}
+
+.scrmux-ka-pill[data-state="unsupported"],
+.scrmux-ka-pill[data-state="error"] {
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+}
+
+.scrmux-ka-switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.scrmux-ka-checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+.scrmux-ka-section {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.scrmux-ka-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.scrmux-ka-label {
+    font-size: 12px;
+    color: #d1d5db;
+}
+
+.scrmux-ka-link-btn {
+    border: none;
+    background: transparent;
+    color: #60a5fa;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.scrmux-ka-link-btn:disabled {
+    color: #6b7280;
+    cursor: not-allowed;
+}
+
+.scrmux-ka-segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.scrmux-ka-seg-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 4px;
+    background: transparent;
+    color: #d1d5db;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.scrmux-ka-seg-btn.is-selected {
+    background: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.scrmux-ka-presets {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+}
+
+.scrmux-ka-chip {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    padding: 5px 0;
+    background: rgba(255, 255, 255, 0.04);
+    color: #d1d5db;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.scrmux-ka-chip.is-selected {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.25);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.scrmux-ka-inline-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.scrmux-ka-mini-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.scrmux-ka-mini-field input {
+    width: 56px;
+    border: none;
+    background: transparent;
+    color: #f9fafb;
+    font-size: 12px;
+    text-align: right;
+    outline: none;
+}

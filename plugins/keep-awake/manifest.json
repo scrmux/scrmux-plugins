@@ -1,0 +1,91 @@
+{
+    "id": "scrmux.official.keep-awake",
+    "name": "Keep Awake & Anti-AFK",
+    "version": "1.0.0",
+    "description": "Prevent mobile screen sleep via Wake Lock and keep remote sessions active with periodic subtle input and auto-stop countdown.",
+    "author": "scrmux",
+    "category": "utility",
+    "tags": ["wake-lock", "anti-afk", "keep-alive", "mobile"],
+    "permissions": ["ui", "input"],
+    "iconPath": "M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z",
+    "toolbarButtons": [
+        {
+            "id": "keepAwakeBtn",
+            "title": "Keep Awake & Anti-AFK",
+            "iconPath": "M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z",
+            "toggle": true
+        }
+    ],
+    "settings": [
+        {
+            "key": "enableWakeLock",
+            "type": "boolean",
+            "label": "Enable Local Screen Wake Lock",
+            "description": "Use browser Wake Lock API to keep the local phone/tablet screen on.",
+            "default": true
+        },
+        {
+            "key": "remoteMode",
+            "type": "select",
+            "label": "Remote Anti-AFK Method",
+            "description": "How to keep the remote host awake while idle.",
+            "default": "mouse",
+            "options": [
+                { "value": "mouse", "label": "1px Mouse Jiggle (Recommended)" },
+                { "value": "key", "label": "Harmless Key Pulse" },
+                { "value": "none", "label": "Disabled (Local Wake Lock Only)" }
+            ]
+        },
+        {
+            "key": "intervalSec",
+            "type": "number",
+            "label": "Anti-AFK Interval (seconds)",
+            "description": "How often to send a keep-alive pulse when idle.",
+            "default": 45,
+            "min": 5,
+            "max": 600,
+            "step": 5
+        },
+        {
+            "key": "defaultDurationMin",
+            "type": "number",
+            "label": "Default Auto-Stop Countdown (minutes)",
+            "description": "Automatically stop after this many minutes (0 = unlimited).",
+            "default": 60,
+            "min": 0,
+            "max": 1440,
+            "step": 5
+        },
+        {
+            "key": "smartIdle",
+            "type": "boolean",
+            "label": "Smart Idle Detection",
+            "description": "Only send remote keep-alive when you have not interacted recently.",
+            "default": true
+        },
+        {
+            "key": "keyCode",
+            "type": "number",
+            "label": "Pulse Key Code (for Key mode)",
+            "description": "Protocol keyCode sent in Key Pulse mode (default 16 = Shift; align with your host keymap).",
+            "default": 16,
+            "min": 1,
+            "max": 65535,
+            "step": 1
+        },
+        {
+            "key": "stopOnDisconnect",
+            "type": "boolean",
+            "label": "Auto-Stop on Stream Disconnect",
+            "description": "Release Wake Lock and stop timer when the session drops to idle or no-signal.",
+            "default": true
+        },
+        {
+            "key": "autoStart",
+            "type": "boolean",
+            "label": "Auto-Start on Session Connect",
+            "description": "Automatically activate keep-awake when a streaming session starts.",
+            "default": false
+        }
+    ]
+}

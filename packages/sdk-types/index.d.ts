@@ -465,6 +465,7 @@ declare module '@scrmux/sdk' {
 
         readonly i18n: Readonly<{
             t(key: string, paramsOrFallback?: Record<string, unknown> | string, fallback?: string): string;
+            getLang(): string;
         }>;
 
         readonly session: Readonly<{
