@@ -1,164 +1,12 @@
 // agent-js-runner/index.js
 import { definePlugin, PERMISSIONS, registerAgentTool } from '@scrmux/sdk';
 
+const WORKER_URL = new URL('./worker.js', import.meta.url);
+
 const MAX_SCREEN_DIM = 1280;
 const MIN_TIMEOUT_MS = 100;
 const MAX_TIMEOUT_MS = 30000;
 
-/**
- * Worker 引导脚本：在独立线程中执行自定义 async JS，捕获日志与返回值
- */
-const WORKER_BOOTSTRAP_SOURCE = `
-'use strict';
-
-const hostPostMessage = self.postMessage.bind(self);
-const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-
-function safeFormat(value, maxLen) {
-    if (value === undefined) return 'undefined';
-    if (typeof value === 'string') {
-        return value.length > maxLen ? value.slice(0, maxLen) + '... [truncated]' : value;
-    }
-    if (value instanceof Error) {
-        return value.stack || (value.name + ': ' + value.message);
-    }
-    const seen = new WeakSet();
-    try {
-        const json = JSON.stringify(value, (key, val) => {
-            if (typeof val === 'bigint') return val.toString() + 'n';
-            if (ArrayBuffer.isView(val)) {
-                return '[' + val.constructor.name + ' length=' + val.byteLength + ']';
-            }
-            if (val && typeof val === 'object') {
-                if (seen.has(val)) return '[Circular]';
-                seen.add(val);
-            }
-            return val;
-        }, 2);
-        if (json === undefined) return String(value);
-        return json.length > maxLen ? json.slice(0, maxLen) + '... [truncated]' : json;
-    } catch {
-        const str = String(value);
-        return str.length > maxLen ? str.slice(0, maxLen) + '... [truncated]' : str;
-    }
-}
-
-function createScreenHelper(screenPayload) {
-    if (!screenPayload || !screenPayload.buffer) return null;
-    const width = screenPayload.width;
-    const height = screenPayload.height;
-    const data = new Uint8ClampedArray(screenPayload.buffer);
-
-    const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-    const toHex = (n) => n.toString(16).padStart(2, '0');
-
-    return Object.freeze({
-        width,
-        height,
-        data,
-        /** 按 0-1000 归一化坐标读取像素 RGBA 与十六进制颜色 */
-        getPixel(nx, ny) {
-            const x = clamp(Math.round((Number(nx) / 1000) * (width - 1)), 0, width - 1);
-            const y = clamp(Math.round((Number(ny) / 1000) * (height - 1)), 0, height - 1);
-            const idx = (y * width + x) * 4;
-            const r = data[idx];
-            const g = data[idx + 1];
-            const b = data[idx + 2];
-            const a = data[idx + 3];
-            return {
-                x, y, r, g, b, a,
-                hex: '#' + toHex(r) + toHex(g) + toHex(b),
-            };
-        },
-        /** 按 0-1000 归一化区域计算平均 RGB 颜色 */
-        getRegionAvgColor(x1, y1, x2, y2) {
-            const px1 = clamp(Math.floor((Math.min(x1, x2) / 1000) * width), 0, width - 1);
-            const py1 = clamp(Math.floor((Math.min(y1, y2) / 1000) * height), 0, height - 1);
-            const px2 = clamp(Math.ceil((Math.max(x1, x2) / 1000) * width), px1 + 1, width);
-            const py2 = clamp(Math.ceil((Math.max(y1, y2) / 1000) * height), py1 + 1, height);
-            let r = 0, g = 0, b = 0, count = 0;
-            for (let y = py1; y < py2; y++) {
-                for (let x = px1; x < px2; x++) {
-                    const idx = (y * width + x) * 4;
-                    r += data[idx];
-                    g += data[idx + 1];
-                    b += data[idx + 2];
-                    count++;
-                }
-            }
-            if (count === 0) return { r: 0, g: 0, b: 0, hex: '#000000', count: 0 };
-            r = Math.round(r / count);
-            g = Math.round(g / count);
-            b = Math.round(b / count);
-            return { r, g, b, hex: '#' + toHex(r) + toHex(g) + toHex(b), count };
-        },
-    });
-}
-
-// 常规防误用：在 Worker 全局移除常见网络与存储接口
-for (const key of ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'importScripts', 'indexedDB', 'caches']) {
-    try {
-        Object.defineProperty(self, key, { value: undefined, configurable: false, writable: false });
-    } catch {
-        // ignore
-    }
-}
-
-self.onmessage = async (event) => {
-    const { code, screenPayload, maxOutputChars = 8000 } = event.data || {};
-    const logs = [];
-    let totalLogChars = 0;
-    let truncated = false;
-
-    const pushLog = (level, args) => {
-        if (truncated) return;
-        const line = args.map((a) => safeFormat(a, 1000)).join(' ');
-        const formatted = level === 'log' ? line : '[' + level + '] ' + line;
-        totalLogChars += formatted.length + 1;
-        if (totalLogChars > maxOutputChars) {
-            truncated = true;
-            logs.push('... [console output truncated]');
-            return;
-        }
-        logs.push(formatted);
-    };
-
-    const customConsole = Object.freeze({
-        log: (...args) => pushLog('log', args),
-        info: (...args) => pushLog('info', args),
-        warn: (...args) => pushLog('warn', args),
-        error: (...args) => pushLog('error', args),
-    });
-
-    const screen = createScreenHelper(screenPayload);
-
-    try {
-        // 遮蔽 postMessage/self/globalThis，防止脚本干扰宿主通信通道
-        const fn = new AsyncFunction(
-            'console',
-            'screen',
-            'self',
-            'globalThis',
-            'postMessage',
-            'close',
-            code
-        );
-        const result = await fn(customConsole, screen, undefined, undefined, undefined, undefined);
-        hostPostMessage({
-            ok: true,
-            logs,
-            hasResult: result !== undefined,
-            result: result !== undefined ? safeFormat(result, maxOutputChars) : '',
-        });
-    } catch (err) {
-        hostPostMessage({
-            ok: false,
-            logs,
-            error: safeFormat(err, maxOutputChars),
-        });
-    }
-};
-`;
 
 /**
  * 从远端画布安全抓取缩略像素数据（兼容 transferControlToOffscreen 的画布）
@@ -203,16 +51,13 @@ function runInWorker({ code, timeoutMs, maxOutputChars, screenPayload, signal })
     }
 
     return new Promise((resolve, reject) => {
-        const blob = new Blob([WORKER_BOOTSTRAP_SOURCE], { type: 'application/javascript' });
-        const workerUrl = URL.createObjectURL(blob);
-        const worker = new Worker(workerUrl);
+        const worker = new Worker(WORKER_URL);
 
         let settled = false;
         const cleanup = () => {
             clearTimeout(timer);
             signal?.removeEventListener('abort', onAbort);
             worker.terminate();
-            URL.revokeObjectURL(workerUrl);
         };
 
         const finishResolve = (payload) => {
@@ -287,7 +132,13 @@ export default definePlugin({
             {
                 name: 'scrmux_run_js',
                 description:
-                    'Execute custom async JavaScript code in an isolated Web Worker (supports `await`, `return`, and `console.log`). Useful for calculations, puzzle/board solvers, JSON processing, or pixel color analysis. Set `with_screen: true` to inject `screen` ({ width, height, data, getPixel(nx, ny), getRegionAvgColor(x1, y1, x2, y2) } using 0-1000 normalized coordinates).',
+                    'Execute custom async JavaScript in an isolated Web Worker (`await`, `return`, `console.log`). Set `with_screen: true` to inject `screen` (ALL coords are normalized 0-1000, directly usable in click/drag/finger tools): ' +
+                    '`getPixel(x, y)` -> `{x,y,r,g,b,a,hex}`; ' +
+                    '`getRegionAvgColor(x1,y1,x2,y2)` -> `{r,g,b,hex,count}`; ' +
+                    '`findColorBlobs({color?, tolerance?, predicate?(r,g,b,x,y), region?, step?, mergeRadius?, minCount?, maxBlobs?})` -> sorted `[{x,y,box:{x1,y1,x2,y2},count,avgColor:{r,g,b,hex}}]`; ' +
+                    '`clusterColors({region?, k?, step?})` -> dominant palette `[{r,g,b,hex,ratio,count}]`; ' +
+                    '`renderAscii({region?, cols?, rows?, color?, tolerance?, predicate?})` -> ASCII string; ' +
+                    '`rgbToHsl(r,g,b)` -> `{h,s,l}`. Raw access: `data`, `rawWidth`, `rawHeight`, `toRaw(x,y)`, `toNorm(px,py)`.',
                 parameters: {
                     type: 'object',
                     properties: {
