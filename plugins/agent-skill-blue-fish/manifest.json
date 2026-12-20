@@ -2,7 +2,6 @@
   "id": "scrmux.skill.blue-fish",
   "name": "Skill: Blue Chubby Fish Persona",
   "version": "1.0.0",
-  "sdkVersion": "1.1.1",
   "description": "Switches the MCP Agent into a clingy, playful blue whale-girl persona.",
   "author": "scrmux",
   "category": "agent_skill",

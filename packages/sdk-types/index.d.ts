@@ -1,6 +1,6 @@
 // packages/sdk-types/index.d.ts
 declare module '@scrmux/sdk' {
-    export const SDK_VERSION: '1.1.0';
+    export const SDK_VERSION: '1.1.1';
 
     export const PACKET_TYPE: Readonly<{
         KEYBOARD: 0x00; // 与 keyboard.js 中的 TYPE_KEY = 0x00 对齐
