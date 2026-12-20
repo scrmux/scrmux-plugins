@@ -1,0 +1,239 @@
+.scrmux-vkbd-overlay {
+    z-index: 35 !important;
+    overflow: hidden;
+}
+
+.scrmux-vkbd-panel {
+    --vkbd-scale: 1;
+    --vkbd-opacity: 0.92;
+    --vkbd-bg: rgba(20, 22, 28, 0.94);
+    --vkbd-border: rgba(255, 255, 255, 0.14);
+    --vkbd-key-bg: rgba(255, 255, 255, 0.09);
+    --vkbd-key-hover: rgba(255, 255, 255, 0.16);
+    --vkbd-key-fn-bg: rgba(255, 255, 255, 0.05);
+    --vkbd-key-text: #f3f5f8;
+    --vkbd-key-sub: rgba(243, 245, 248, 0.52);
+    --vkbd-accent: #4c8dff;
+    --vkbd-lock: #22c55e;
+
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: min(calc(760px * var(--vkbd-scale)), calc(100% - 16px));
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--vkbd-border);
+    background: var(--vkbd-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    color: var(--vkbd-key-text);
+    opacity: var(--vkbd-opacity);
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.scrmux-vkbd-panel[hidden] {
+    display: none !important;
+}
+
+.scrmux-vkbd-panel[data-layout="numpad"] {
+    width: min(calc(340px * var(--vkbd-scale)), calc(100% - 16px));
+}
+
+.scrmux-vkbd-panel.is-dragging {
+    cursor: grabbing;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.scrmux-vkbd-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 2px 4px;
+    cursor: grab;
+    touch-action: none;
+}
+
+.scrmux-vkbd-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.scrmux-vkbd-tab {
+    appearance: none;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--vkbd-key-sub);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.scrmux-vkbd-tab:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--vkbd-key-text);
+}
+
+.scrmux-vkbd-tab.is-active {
+    background: rgba(76, 141, 255, 0.24);
+    border-color: rgba(76, 141, 255, 0.6);
+    color: #fff;
+}
+
+.scrmux-vkbd-status {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--vkbd-key-sub);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.scrmux-vkbd-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.scrmux-vkbd-action-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--vkbd-key-text);
+    width: 26px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.scrmux-vkbd-action-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.scrmux-vkbd-close-btn:hover {
+    background: rgba(239, 68, 68, 0.35);
+    border-color: rgba(239, 68, 68, 0.6);
+}
+
+.scrmux-vkbd-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(5px * var(--vkbd-scale));
+}
+
+.scrmux-vkbd-row {
+    display: flex;
+    gap: calc(5px * var(--vkbd-scale));
+    width: 100%;
+}
+
+.scrmux-vkbd-key {
+    position: relative;
+    flex: var(--vkbd-w, 1) 1 0;
+    min-width: 0;
+    height: calc(40px * var(--vkbd-scale));
+    padding: 0 4px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 7px;
+    background: var(--vkbd-key-bg);
+    color: var(--vkbd-key-text);
+    font-size: calc(13px * var(--vkbd-scale));
+    font-weight: 500;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: none;
+    transition: transform 0.05s ease, background 0.08s ease, border-color 0.08s ease;
+}
+
+.scrmux-vkbd-key--fn {
+    background: var(--vkbd-key-fn-bg);
+    font-size: calc(11.5px * var(--vkbd-scale));
+}
+
+.scrmux-vkbd-key:hover {
+    background: var(--vkbd-key-hover);
+}
+
+.scrmux-vkbd-key.is-pressed {
+    background: rgba(76, 141, 255, 0.42);
+    border-color: rgba(76, 141, 255, 0.85);
+    transform: translateY(1px);
+}
+
+.scrmux-vkbd-key.is-latched {
+    background: rgba(76, 141, 255, 0.28);
+    border-color: var(--vkbd-accent);
+    color: #fff;
+}
+
+.scrmux-vkbd-key.is-locked {
+    background: rgba(34, 197, 94, 0.26);
+    border-color: var(--vkbd-lock);
+    color: #fff;
+}
+
+.scrmux-vkbd-key.is-latched::after,
+.scrmux-vkbd-key.is-locked::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--vkbd-accent);
+}
+
+.scrmux-vkbd-key.is-locked::after {
+    background: var(--vkbd-lock);
+}
+
+.scrmux-vkbd-key-main {
+    line-height: 1.1;
+    pointer-events: none;
+}
+
+.scrmux-vkbd-key-sub {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: calc(9px * var(--vkbd-scale));
+    color: var(--vkbd-key-sub);
+    line-height: 1;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .scrmux-vkbd-panel {
+        padding: 6px;
+    }
+    .scrmux-vkbd-key {
+        height: calc(36px * var(--vkbd-scale));
+        font-size: calc(12px * var(--vkbd-scale));
+        border-radius: 5px;
+    }
+    .scrmux-vkbd-key-sub {
+        display: none;
+    }
+}

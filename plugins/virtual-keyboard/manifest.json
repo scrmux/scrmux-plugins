@@ -1,0 +1,79 @@
+{
+  "id": "scrmux.community.virtual-keyboard",
+  "name": "Virtual Keyboard",
+  "version": "1.0.0",
+  "sdkVersion": "1.0.1",
+  "description": "On-screen virtual keyboard with sticky modifiers, multi-touch chord input, key repeat, and Main / Fn / Numpad layouts for touch or keyboard-less devices.",
+  "author": "scrmux",
+  "category": "input",
+  "tags": ["keyboard", "virtual-keyboard", "touch", "tablet", "input"],
+  "iconPath": "M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z",
+  "permissions": ["ui", "input"],
+  "match": {
+    "requiredPermissionMask": 2
+  },
+  "toolbarButtons": [
+    {
+      "id": "virtualKeyboardToggleBtn",
+      "title": "Virtual Keyboard",
+      "iconPath": "M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z",
+      "toggle": true
+    }
+  ],
+  "settings": [
+    {
+      "key": "dispatchMode",
+      "label": "Key Dispatch Mode",
+      "description": "Event mode forwards to active keyboard / UHID keyboard plugins; Direct mode calls ctx.net.sendKeyboard() directly.",
+      "type": "select",
+      "default": "event",
+      "options": [
+        { "label": "KeyboardEvent (Compatible with builtin & UHID)", "value": "event" },
+        { "label": "Direct Packet (ctx.net.sendKeyboard)", "value": "direct" }
+      ]
+    },
+    {
+      "key": "stickyModifiers",
+      "label": "Sticky Modifiers",
+      "description": "Tap Ctrl/Alt/Shift/Win once to latch for the next key; double-tap to lock.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "keyRepeat",
+      "label": "Key Repeat on Hold",
+      "description": "Continuously repeat non-modifier keys while held down.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "opacity",
+      "label": "Opacity (0.3 - 1.0)",
+      "type": "number",
+      "default": 0.92,
+      "min": 0.3,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "scale",
+      "label": "Keyboard Scale (0.7 - 1.4)",
+      "type": "number",
+      "default": 1,
+      "min": 0.7,
+      "max": 1.4,
+      "step": 0.05
+    },
+    {
+      "key": "defaultLayout",
+      "label": "Default Layout",
+      "type": "select",
+      "default": "main",
+      "options": [
+        { "label": "Main (QWERTY)", "value": "main" },
+        { "label": "Fn & Navigation", "value": "fn" },
+        { "label": "Numpad", "value": "numpad" }
+      ]
+    }
+  ]
+}
