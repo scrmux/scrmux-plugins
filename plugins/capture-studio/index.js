@@ -78,20 +78,6 @@ function readSettings(storage) {
 
 export default {
     id: 'scrmux.community.capture-studio',
-    name: 'Capture Studio',
-    version: '1.0.0',
-    sdkVersion: '1.0.1',
-    author: 'scrmux',
-    description: 'UI-free full/region screenshot, WebCodecs MP4 screen recording, and instant replay buffer.',
-    iconPath: ICON_PATH,
-    permissions: ['screen', 'ui'],
-    toolbarButtons: [
-        {
-            id: 'captureStudioBtn',
-            title: 'Capture Studio',
-            iconPath: ICON_PATH,
-        },
-    ],
 
     /** @param {any} ctx */
     setup(ctx) {
