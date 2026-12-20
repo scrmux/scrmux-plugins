@@ -1,7 +1,6 @@
 // agent-js-runner/index.js
 import { definePlugin, PERMISSIONS, registerAgentTool } from '@scrmux/sdk';
-
-const WORKER_URL = new URL('./worker.js', import.meta.url);
+import WORKER_SOURCE from './worker.js?raw';
 
 const MAX_SCREEN_DIM = 1280;
 const MIN_TIMEOUT_MS = 100;
@@ -44,14 +43,15 @@ function captureScreenPixels(sourceCanvas) {
  *   screenPayload: { width: number, height: number, buffer: ArrayBuffer } | null,
  *   signal?: AbortSignal,
  * }} opts
+ * @param {() => string} getWorkerUrl
  */
-function runInWorker({ code, timeoutMs, maxOutputChars, screenPayload, signal }) {
+function runInWorker({ code, timeoutMs, maxOutputChars, screenPayload, signal }, getWorkerUrl) {
     if (signal?.aborted) {
         return Promise.reject(new DOMException('Aborted', 'AbortError'));
     }
 
     return new Promise((resolve, reject) => {
-        const worker = new Worker(WORKER_URL);
+        const worker = new Worker(getWorkerUrl());
 
         let settled = false;
         const cleanup = () => {
@@ -127,6 +127,24 @@ export default definePlugin({
     id: 'scrmux.agent.js-runner',
 
     setup(ctx) {
+        /** @type {string | null} */
+        let workerBlobUrl = null;
+        const getWorkerUrl = () => {
+            if (!workerBlobUrl) {
+                workerBlobUrl = URL.createObjectURL(
+                    new Blob([WORKER_SOURCE], { type: 'application/javascript' })
+                );
+            }
+            return workerBlobUrl;
+        };
+
+        ctx.onCleanup(() => {
+            if (workerBlobUrl) {
+                URL.revokeObjectURL(workerBlobUrl);
+                workerBlobUrl = null;
+            }
+        });
+
         registerAgentTool(
             ctx,
             {
@@ -197,7 +215,7 @@ export default definePlugin({
                     maxOutputChars,
                     screenPayload,
                     signal,
-                });
+                }, getWorkerUrl);
             }
         );
     },

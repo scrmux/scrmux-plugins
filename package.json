@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-store.mjs",
+    "test": "npm run build && node --test",
     "typecheck": "tsc --noEmit",
     "preview": "npx serve dist -p 4173 --cors"
   },

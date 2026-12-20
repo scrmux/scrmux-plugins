@@ -92,6 +92,20 @@ async function resolveRepoSdkVersion() {
     return '';
 }
 
+const rawTextPlugin = {
+    name: 'raw-text',
+    setup(build) {
+        build.onResolve({ filter: /\?raw$/ }, (args) => ({
+            path: path.resolve(args.resolveDir, args.path.replace(/\?raw$/, '')),
+            namespace: 'raw-text',
+        }));
+        build.onLoad({ filter: /.*/, namespace: 'raw-text' }, async (args) => ({
+            contents: await fs.readFile(args.path, 'utf8'),
+            loader: 'text',
+        }));
+    },
+};
+
 async function buildStore() {
     const { baseUrl } = parseArgs();
     const repoSdkVersion = await resolveRepoSdkVersion();
@@ -139,6 +153,7 @@ async function buildStore() {
             sourcemap: false,
             outfile: outFile,
             external: ['@scrmux/sdk'],
+            plugins: [rawTextPlugin],
             loader: {
                 '.css': 'text',
                 '.svg': 'text',
