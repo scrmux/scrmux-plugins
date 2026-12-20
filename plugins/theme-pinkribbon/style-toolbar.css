@@ -2,24 +2,29 @@
    Pink Ribbon Floating Toolbar Theme
    ========================================================================= */
 
-.toolbar-container.scrmux-theme-pinkribbon-toolbar {
+/* 共享按钮配色变量（同时供主工具栏与挂载在 body 下的文件夹弹窗继承） */
+.toolbar-container.scrmux-theme-pinkribbon-toolbar,
+.scrmux-tb-folder-popover {
     --scrmux-tb-bg: linear-gradient(180deg, rgba(255, 250, 252, 0.94) 0%, rgba(255, 235, 243, 0.94) 100%);
     --scrmux-tb-backdrop: blur(10px);
     --scrmux-tb-border: 2px solid #bfa3a7;
-    --scrmux-tb-radius: 22px;
     --scrmux-tb-shadow:
         0 0 0 3px #ffffff,
         0 8px 22px rgba(191, 163, 167, 0.35);
-    --scrmux-tb-padding: 8px 6px;
-    --scrmux-tb-gap: 6px;
-    --scrmux-tb-btn-size: 36px;
-    --scrmux-tb-icon-size: 18px;
     --scrmux-tb-btn-bg: rgba(255, 255, 255, 0.72);
     --scrmux-tb-btn-color: #8c6b70;
     --scrmux-tb-btn-hover-bg: #ffe0ec;
     --scrmux-tb-btn-active-bg: #ffb8d1;
     --scrmux-tb-btn-active-color: #6e4e53;
     --scrmux-tb-sep-color: rgba(191, 163, 167, 0.45);
+}
+
+.toolbar-container.scrmux-theme-pinkribbon-toolbar {
+    --scrmux-tb-radius: 22px;
+    --scrmux-tb-padding: 8px 6px;
+    --scrmux-tb-gap: 6px;
+    --scrmux-tb-btn-size: 36px;
+    --scrmux-tb-icon-size: 18px;
 
     background: var(--scrmux-tb-bg);
     border: var(--scrmux-tb-border);
@@ -50,10 +55,20 @@
     margin-right: 4px;
 }
 
-/* 工具栏内部按钮样式 */
+/* 主工具栏按钮尺寸（文件夹内按钮维持 44px 触控尺寸） */
 .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn {
     width: var(--scrmux-tb-btn-size);
     height: var(--scrmux-tb-btn-size);
+}
+
+.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn svg {
+    width: var(--scrmux-tb-icon-size);
+    height: var(--scrmux-tb-icon-size);
+}
+
+/* 工具栏与文件夹内共用的按钮外观 */
+.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn,
+.scrmux-tb-folder-cell > .scrmux-tb-btn {
     border-radius: 50%;
     background: var(--scrmux-tb-btn-bg);
     color: var(--scrmux-tb-btn-color);
@@ -62,10 +77,19 @@
     transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
-/* 通用插件按钮激活态（覆盖 .is-active / .active / data-active / aria-pressed） */
+.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn:hover,
+.scrmux-tb-folder-cell > .scrmux-tb-btn:hover {
+    background: var(--scrmux-tb-btn-hover-bg);
+    border-color: #d9a7b6;
+}
+
+/* 通用插件按钮激活态（覆盖 .is-active / data-active / aria-pressed） */
 .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn.is-active,
 .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[data-active='true'],
-.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[aria-pressed='true'] {
+.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[aria-pressed='true'],
+.scrmux-tb-folder-cell > .scrmux-tb-btn.is-active,
+.scrmux-tb-folder-cell > .scrmux-tb-btn[data-active='true'],
+.scrmux-tb-folder-cell > .scrmux-tb-btn[aria-pressed='true'] {
     background: var(--scrmux-tb-btn-active-bg);
     color: var(--scrmux-tb-btn-active-color);
     border-color: #bfa3a7;
@@ -75,14 +99,12 @@
 /* 防止鼠标悬停在已激活按钮上时退回普通 hover 背景色 */
 .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn.is-active:hover,
 .toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[data-active='true']:hover,
-.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[aria-pressed='true']:hover {
+.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn[aria-pressed='true']:hover,
+.scrmux-tb-folder-cell > .scrmux-tb-btn.is-active:hover,
+.scrmux-tb-folder-cell > .scrmux-tb-btn[data-active='true']:hover,
+.scrmux-tb-folder-cell > .scrmux-tb-btn[aria-pressed='true']:hover {
     background: var(--scrmux-tb-btn-active-bg);
     filter: brightness(1.03);
-}
-
-.toolbar-container.scrmux-theme-pinkribbon-toolbar .scrmux-tb-btn svg {
-    width: var(--scrmux-tb-icon-size);
-    height: var(--scrmux-tb-icon-size);
 }
 
 /* 分隔线（虚线蕾丝针脚风格） */
@@ -104,25 +126,58 @@
     margin: 0 3px;
 }
 
-/* 折叠组末尾指示线高亮 */
-.toolbar-container.scrmux-theme-pinkribbon-toolbar[data-orientation='vertical'] .scrmux-tb-sep.scrmux-tb-fold-end {
-    border-top: 2px solid #ff7eb3;
-    opacity: 1;
-    filter: drop-shadow(0 0 4px rgba(255, 126, 179, 0.75));
-}
+/* =========================================================================
+   Pink Ribbon 文件夹弹窗样式
+   ========================================================================= */
 
-.toolbar-container.scrmux-theme-pinkribbon-toolbar[data-orientation='horizontal'] .scrmux-tb-sep.scrmux-tb-fold-end {
-    border-left: 2px solid #ff7eb3;
-    opacity: 1;
-    filter: drop-shadow(0 0 4px rgba(255, 126, 179, 0.75));
-}
-
-/* 文件夹样式 */
-:root {
-    --scrmux-tb-folder-bg: rgba(255, 244, 247, 0.94);
-    --scrmux-tb-border: rgba(198, 158, 169, 0.55);
+.scrmux-tb-folder-popover {
+    --scrmux-tb-folder-bg: var(--scrmux-tb-bg);
     --scrmux-tb-folder-text: #7c5c64;
-    --scrmux-tb-folder-muted: #8a6870;
-    --scrmux-tb-folder-dot: rgba(138, 104, 112, 0.28);
+    --scrmux-tb-folder-muted: #8c6b70;
+    --scrmux-tb-folder-dot: rgba(140, 107, 112, 0.28);
     --scrmux-tb-folder-dot-active: #e87aa4;
+
+    background: var(--scrmux-tb-bg);
+    border: var(--scrmux-tb-border);
+    box-shadow: var(--scrmux-tb-shadow);
+}
+
+.scrmux-tb-folder-title,
+.scrmux-tb-folder-title-input {
+    color: var(--scrmux-tb-folder-text);
+}
+
+.scrmux-tb-folder-title:hover {
+    background: rgba(255, 184, 209, 0.28);
+}
+
+.scrmux-tb-folder-title-input {
+    border-color: #bfa3a7;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.scrmux-tb-folder-add-btn {
+    color: var(--scrmux-tb-folder-text);
+    border-color: rgba(191, 163, 167, 0.55);
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.scrmux-tb-folder-add-btn:hover {
+    background: var(--scrmux-tb-btn-hover-bg);
+}
+
+.scrmux-tb-folder-label {
+    color: var(--scrmux-tb-folder-muted);
+}
+
+.scrmux-tb-folder-dot {
+    background: var(--scrmux-tb-folder-dot);
+}
+
+.scrmux-tb-folder-dot.is-active {
+    background: var(--scrmux-tb-folder-dot-active);
+}
+
+.scrmux-tb-folder-badge {
+    background: #ff7eb3;
 }
