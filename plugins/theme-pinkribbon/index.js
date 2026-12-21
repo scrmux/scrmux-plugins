@@ -8,7 +8,7 @@ import styles_android_file from './style-android-file.css';
 import styles_webterminal from './style-webterminal.css';
 import styles_ocr_translate from './style-ocr-translate.css';
 import styles_toolbar_layout from './style-toolbar-layout.css';
-import styles_plugin_store from './style-plugin-store.css';
+// import styles_plugin_store from './style-plugin-store.css';
 import styles_statistics from './style-statistics.css';
 import styles_mcp_visualizer from './style-mcp-visualizer.css';
 import styles_mcp_agent from './style-mcp-agent.css';
@@ -66,7 +66,7 @@ export default definePlugin({
         ctx.ui.injectStyle(styles_webterminal);
         ctx.ui.injectStyle(styles_ocr_translate);
         ctx.ui.injectStyle(styles_toolbar_layout);
-        ctx.ui.injectStyle(styles_plugin_store);
+        // ctx.ui.injectStyle(styles_plugin_store);
         ctx.ui.injectStyle(styles_statistics);
         ctx.ui.injectStyle(styles_mcp_agent);
         ctx.ui.injectStyle(styles_mcp_visualizer);
