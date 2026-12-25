@@ -304,6 +304,22 @@ test('manifest.json and dist/registry.json meet upstream contract', async () => 
         assert.ok(settingKeys.includes(expected), `Missing setting: ${expected}`);
     }
 
+    // Every numeric setting default must satisfy HTML5 min/max/step validation.
+    for (const setting of manifest.settings) {
+        if (setting.type !== 'number') continue;
+        assert.ok(
+            setting.default >= setting.min && setting.default <= setting.max,
+            `Setting "${setting.key}" default ${setting.default} out of [${setting.min}, ${setting.max}]`
+        );
+        if (setting.step !== undefined) {
+            const steps = (setting.default - setting.min) / setting.step;
+            assert.ok(
+                Math.abs(steps - Math.round(steps)) < 1e-9,
+                `Setting "${setting.key}" default ${setting.default} is not aligned with min ${setting.min} + n * step ${setting.step} (steps=${steps})`
+            );
+        }
+    }
+
     const entry = registry.plugins.find((p) => p.id === manifest.id);
     assert.ok(entry, 'Plugin missing from dist/registry.json');
     assert.equal(entry.entryUrl, './plugins/android-tv-remote/index.js');

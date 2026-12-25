@@ -8,7 +8,7 @@
 
 .scrmux-tv-remote-panel {
     --tv-scale: 1;
-    --tv-opacity: 0.92;
+    --tv-opacity: 0.9;
     --tv-bg: var(--scrmux-tb-bg, rgba(20, 22, 28, 0.88));
     --tv-backdrop: var(--scrmux-tb-backdrop, blur(12px));
     --tv-border: var(--scrmux-tb-border, 1px solid rgba(255, 255, 255, 0.14));

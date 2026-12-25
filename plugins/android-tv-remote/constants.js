@@ -95,7 +95,7 @@ export const DEFAULT_STATE = Object.freeze({
     mode: 'dpad',
     extraKeys: false,
     numpad: false,
-    opacity: 0.92,
+    opacity: 0.9,
     scale: 1,
     haptics: true,
     keyboardShortcuts: false,
