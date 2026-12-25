@@ -1,0 +1,82 @@
+{
+  "id": "community.android-tv-remote",
+  "name": "Android TV Remote",
+  "version": "1.0.0",
+  "description": "Floating Android TV remote with classic D-pad, swipe touchpad mode, collapsible media/channel/power keys, long-press auto-repeat, keyboard shortcuts, and mobile haptics.",
+  "author": "BlasterM2A",
+  "category": "input",
+  "tags": ["android", "android-tv", "tv", "remote", "dpad", "touchpad", "input", "media"],
+  "entry": "./index.js",
+  "iconPath": "M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z",
+  "match": {
+    "platforms": ["android"],
+    "abilities": ["can_input"],
+    "requiredPermissionMask": 2
+  },
+  "permissions": ["input", "ui", "storage"],
+  "toolbarButtons": [
+    {
+      "id": "androidTvRemoteToggleBtn",
+      "title": "Android TV Remote",
+      "iconPath": "M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z",
+      "toggle": true
+    }
+  ],
+  "settings": [
+    {
+      "key": "scale",
+      "label": "Remote Scale (0.7 - 1.5)",
+      "description": "Scale the floating remote panel size.",
+      "type": "number",
+      "default": 1,
+      "min": 0.7,
+      "max": 1.5,
+      "step": 0.05
+    },
+    {
+      "key": "opacity",
+      "label": "Opacity (0.35 - 1.0)",
+      "description": "Adjust transparency of the floating remote panel.",
+      "type": "number",
+      "default": 0.92,
+      "min": 0.35,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "haptics",
+      "label": "Haptic Feedback",
+      "description": "Trigger subtle vibration (10ms) on button presses and swipe steps where supported.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "keyboardShortcuts",
+      "label": "Physical Keyboard Shortcuts",
+      "description": "Map Arrow keys, Enter/Space, Esc/Backspace, +/- and PageUp/PageDown while the remote is open (ignored inside text fields).",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "extraKeys",
+      "label": "Show Extra TV Keys",
+      "description": "Expand channel, mute, seek, search, and power controls by default.",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "numpad",
+      "label": "Show Numeric Keypad (123)",
+      "description": "Expand the 0-9 keypad for direct channel entry by default.",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "touchpadHoldRepeat",
+      "label": "Touchpad Hold Repeat",
+      "description": "Continuously repeat D-pad direction while holding a drag past the swipe threshold in Touchpad mode.",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}
