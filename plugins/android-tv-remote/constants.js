@@ -59,6 +59,7 @@ export const REPEAT_INTERVAL_MS = 90;
 export const SWIPE_THRESHOLD_PX = 24;
 export const SWIPE_HOLD_THRESHOLD_PX = 36;
 export const EDGE_MARGIN_PX = 10;
+export const TOOLBAR_GAP_PX = 12;
 export const HAPTIC_DURATION_MS = 10;
 
 export const LIMITS = Object.freeze({
@@ -203,6 +204,80 @@ export function clampPosition({
         x: Math.round(Math.min(maxX, Math.max(minX, x))),
         y: Math.round(Math.min(maxY, Math.max(minY, y))),
     };
+}
+
+/**
+ * Compute default panel coordinates avoiding scrmux's floating toolbar when present.
+ * Falls back to safe-area bottom-right when no toolbar rect is available.
+ * @param {{
+ *   panelWidth: number,
+ *   panelHeight: number,
+ *   viewportWidth: number,
+ *   viewportHeight: number,
+ *   margin?: number,
+ *   gap?: number,
+ *   safeArea?: { top?: number, right?: number, bottom?: number, left?: number },
+ *   toolbar?: {
+ *     rect: { left: number, top: number, right: number, bottom: number, width?: number, height?: number },
+ *     anchor?: string | null,
+ *   } | null,
+ * }} opts
+ * @returns {PanelPosition}
+ */
+export function computeInitialPosition({
+    panelWidth,
+    panelHeight,
+    viewportWidth,
+    viewportHeight,
+    margin = EDGE_MARGIN_PX,
+    gap = TOOLBAR_GAP_PX,
+    safeArea = {},
+    toolbar = null,
+}) {
+    const rightInset = Math.max(margin + 4, Number(safeArea.right) || 0);
+    const bottomInset = Math.max(margin + 8, Number(safeArea.bottom) || 0);
+
+    let x = viewportWidth - panelWidth - rightInset;
+    let y = viewportHeight - panelHeight - bottomInset;
+
+    const rect = toolbar?.rect;
+    if (rect) {
+        const tbWidth = typeof rect.width === 'number' ? rect.width : rect.right - rect.left;
+        const tbHeight = typeof rect.height === 'number' ? rect.height : rect.bottom - rect.top;
+        if (tbWidth > 0 && tbHeight > 0) {
+            const rawAnchor = typeof toolbar.anchor === 'string' ? toolbar.anchor.trim().toLowerCase() : '';
+            /** @type {'right' | 'left' | 'top' | 'bottom'} */
+            let anchor;
+            if (rawAnchor === 'right' || rawAnchor === 'left' || rawAnchor === 'top' || rawAnchor === 'bottom') {
+                anchor = rawAnchor;
+            } else if (tbHeight >= tbWidth) {
+                anchor = (rect.left + rect.right) / 2 >= viewportWidth / 2 ? 'right' : 'left';
+            } else {
+                anchor = (rect.top + rect.bottom) / 2 >= viewportHeight / 2 ? 'bottom' : 'top';
+            }
+
+            if (anchor === 'right') {
+                x = rect.left - panelWidth - gap;
+            } else if (anchor === 'left') {
+                x = rect.right + gap;
+            } else if (anchor === 'bottom') {
+                y = rect.top - panelHeight - gap;
+            } else if (anchor === 'top') {
+                y = rect.bottom + gap;
+            }
+        }
+    }
+
+    return clampPosition({
+        x,
+        y,
+        panelWidth,
+        panelHeight,
+        viewportWidth,
+        viewportHeight,
+        margin,
+        safeArea,
+    });
 }
 
 /**

@@ -12,8 +12,10 @@ import {
     REPEAT_INTERVAL_MS,
     SWIPE_HOLD_THRESHOLD_PX,
     SWIPE_THRESHOLD_PX,
+    TOOLBAR_GAP_PX,
     clampNumber,
     clampPosition,
+    computeInitialPosition,
     detectSwipeDirection,
     resolveKeyboardShortcut,
     sanitizePosition,
@@ -123,6 +125,8 @@ export class AndroidTvRemoteController {
         this.touchpadGesture = null;
         /** @type {Set<ReturnType<typeof setTimeout>>} */
         this.pendingTimers = new Set();
+        /** @type {number | null} */
+        this.pendingRaf = null;
 
         /** @type {RemoteState} */
         this.state = this.#loadState();
@@ -839,6 +843,40 @@ export class AndroidTvRemoteController {
         return { top: 0, right: 0, bottom: 0, left: 0 };
     }
 
+    #measureToolbar() {
+        try {
+            if (typeof document === 'undefined' || typeof document.querySelector !== 'function') {
+                return null;
+            }
+            const el = document.querySelector('.toolbar-container');
+            if (!el || typeof el.getBoundingClientRect !== 'function') return null;
+            const rect = el.getBoundingClientRect();
+            const width = typeof rect.width === 'number' ? rect.width : rect.right - rect.left;
+            const height = typeof rect.height === 'number' ? rect.height : rect.bottom - rect.top;
+            if (!(width > 0 && height > 0)) return null;
+            const anchor =
+                el.getAttribute?.('data-anchor') ||
+                (el instanceof HTMLElement ? el.dataset?.anchor : null) ||
+                null;
+            return { rect: { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom, width, height }, anchor };
+        } catch {
+            // ignore
+        }
+        return null;
+    }
+
+    #scheduleReposition() {
+        if (this.destroyed || !this.state.visible) return;
+        if (typeof requestAnimationFrame !== 'function') return;
+        if (this.pendingRaf !== null && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this.pendingRaf);
+        }
+        this.pendingRaf = requestAnimationFrame(() => {
+            this.pendingRaf = null;
+            this.#reposition();
+        });
+    }
+
     #reposition() {
         if (this.destroyed || !this.state.visible) return null;
 
@@ -848,23 +886,27 @@ export class AndroidTvRemoteController {
         const panelHeight = this.panel.offsetHeight || (this.state.collapsed ? 42 : Math.round(390 * this.state.scale));
         const safeArea = this.#measureSafeArea();
 
-        const rawX = this.state.position
-            ? this.state.position.x
-            : viewportWidth - panelWidth - Math.max(EDGE_MARGIN_PX + 4, safeArea.right);
-        const rawY = this.state.position
-            ? this.state.position.y
-            : viewportHeight - panelHeight - Math.max(EDGE_MARGIN_PX + 8, safeArea.bottom);
-
-        const clamped = clampPosition({
-            x: rawX,
-            y: rawY,
-            panelWidth,
-            panelHeight,
-            viewportWidth,
-            viewportHeight,
-            margin: EDGE_MARGIN_PX,
-            safeArea,
-        });
+        const clamped = this.state.position
+            ? clampPosition({
+                x: this.state.position.x,
+                y: this.state.position.y,
+                panelWidth,
+                panelHeight,
+                viewportWidth,
+                viewportHeight,
+                margin: EDGE_MARGIN_PX,
+                safeArea,
+            })
+            : computeInitialPosition({
+                panelWidth,
+                panelHeight,
+                viewportWidth,
+                viewportHeight,
+                margin: EDGE_MARGIN_PX,
+                gap: TOOLBAR_GAP_PX,
+                safeArea,
+                toolbar: this.#measureToolbar(),
+            });
 
         this.panel.style.transform = `translate3d(${clamped.x}px, ${clamped.y}px, 0)`;
         return clamped;
@@ -1018,6 +1060,9 @@ export class AndroidTvRemoteController {
         this.#syncToolbarButton();
         if (this.state.visible) {
             this.#reposition();
+            if (!this.state.position) {
+                this.#scheduleReposition();
+            }
         }
     }
 
@@ -1144,6 +1189,10 @@ export class AndroidTvRemoteController {
             clearTimeout(timer);
         }
         this.pendingTimers.clear();
+        if (this.pendingRaf !== null && typeof cancelAnimationFrame === 'function') {
+            cancelAnimationFrame(this.pendingRaf);
+            this.pendingRaf = null;
+        }
         this.unsubStorage?.();
         this.abortController.abort();
         if (this.toggleBtn) {

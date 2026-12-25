@@ -8,8 +8,10 @@ import {
     REPEAT_DELAY_MS,
     REPEAT_INTERVAL_MS,
     SWIPE_THRESHOLD_PX,
+    TOOLBAR_GAP_PX,
     clampNumber,
     clampPosition,
+    computeInitialPosition,
     detectSwipeDirection,
     isEditableTarget,
     resolveKeyboardShortcut,
@@ -155,6 +157,7 @@ function installDomStub() {
     fakeDocument.hidden = false;
     fakeDocument.createElement = (tag) => new FakeElement(tag);
     fakeDocument.createElementNS = (_ns, tag) => new FakeElement(tag);
+    fakeDocument.querySelector = () => null;
 
     const vibrateCalls = [];
     const fakeNavigator = {
@@ -662,6 +665,161 @@ test('controller: collapsible numeric keypad (123) persists state and dispatches
         numpadToggle.dispatch('click');
         assert.equal(numpadEl.hidden, true);
         assert.equal(storageMap.get('numpad'), false);
+
+        teardown();
+    } finally {
+        dom.restore();
+    }
+});
+
+test('computeInitialPosition avoids floating toolbar on all anchors and clamps safely', () => {
+    const base = {
+        panelWidth: 228,
+        panelHeight: 390,
+        viewportWidth: 1024,
+        viewportHeight: 768,
+        margin: 10,
+        gap: TOOLBAR_GAP_PX,
+        safeArea: { top: 0, right: 0, bottom: 0, left: 0 },
+    };
+
+    // Missing toolbar -> falls back to bottom-right with margin+4 / margin+8
+    assert.deepEqual(computeInitialPosition({ ...base, toolbar: null }), {
+        x: 1024 - 228 - 14,
+        y: 768 - 390 - 18,
+    });
+
+    // Zero-dimension toolbar -> falls back to bottom-right
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 960, top: 200, right: 960, bottom: 200, width: 0, height: 0 }, anchor: 'right' },
+        }),
+        {
+            x: 1024 - 228 - 14,
+            y: 768 - 390 - 18,
+        }
+    );
+
+    // Right-anchored toolbar
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 960, top: 200, right: 1012, bottom: 600, width: 52, height: 400 }, anchor: 'right' },
+        }),
+        {
+            x: 960 - 228 - TOOLBAR_GAP_PX,
+            y: 768 - 390 - 18,
+        }
+    );
+
+    // Left-anchored toolbar
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 12, top: 200, right: 64, bottom: 600, width: 52, height: 400 }, anchor: 'left' },
+        }),
+        {
+            x: 64 + TOOLBAR_GAP_PX,
+            y: 768 - 390 - 18,
+        }
+    );
+
+    // Bottom-anchored toolbar
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 300, top: 704, right: 724, bottom: 756, width: 424, height: 52 }, anchor: 'bottom' },
+        }),
+        {
+            x: 1024 - 228 - 14,
+            y: 704 - 390 - TOOLBAR_GAP_PX,
+        }
+    );
+
+    // Top-anchored toolbar
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 300, top: 12, right: 724, bottom: 64, width: 424, height: 52 }, anchor: 'top' },
+        }),
+        {
+            x: 1024 - 228 - 14,
+            y: 64 + TOOLBAR_GAP_PX,
+        }
+    );
+
+    // Heuristic anchor detection (no data-anchor attribute)
+    assert.deepEqual(
+        computeInitialPosition({
+            ...base,
+            toolbar: { rect: { left: 960, top: 180, right: 1012, bottom: 580 }, anchor: null },
+        }),
+        {
+            x: 960 - 228 - TOOLBAR_GAP_PX,
+            y: 768 - 390 - 18,
+        }
+    );
+
+    // Narrow mobile viewport clamping with safe-area insets
+    assert.deepEqual(
+        computeInitialPosition({
+            panelWidth: 228,
+            panelHeight: 390,
+            viewportWidth: 290,
+            viewportHeight: 600,
+            margin: 10,
+            gap: TOOLBAR_GAP_PX,
+            safeArea: { top: 20, right: 12, bottom: 24, left: 16 },
+            toolbar: { rect: { left: 230, top: 100, right: 282, bottom: 500, width: 52, height: 400 }, anchor: 'right' },
+        }),
+        {
+            x: 16,
+            y: 600 - 390 - 24,
+        }
+    );
+});
+
+test('controller: initial open avoids .toolbar-container and respects resize/custom position', async () => {
+    const dom = installDomStub();
+    let tbRect = { left: 960, top: 160, right: 1012, bottom: 600, width: 52, height: 440 };
+    let tbAnchor = 'right';
+    dom.fakeDocument.querySelector = (sel) => {
+        if (sel !== '.toolbar-container') return null;
+        return {
+            getBoundingClientRect: () => tbRect,
+            getAttribute: (attr) => (attr === 'data-anchor' ? tbAnchor : null),
+        };
+    };
+
+    try {
+        const { plugin } = await loadBundledPlugin();
+        const { ctx, overlay, toggleBtn, emitStorage, teardown } = createMockCtx(dom);
+        plugin.setup(ctx);
+
+        const panel = overlay.queryAll((el) => el.classList.contains('scrmux-tv-remote-panel'))[0];
+        toggleBtn.onClick();
+
+        // Positioned left of right-docked toolbar (960 - 228 - 12 = 720) and above safe-area bottom (768 - 390 - 20 = 358)
+        assert.equal(panel.style.transform, 'translate3d(720px, 358px, 0)');
+
+        // Resize with updated toolbar position recalculates default placement
+        tbRect = { left: 12, top: 160, right: 64, bottom: 600, width: 52, height: 440 };
+        tbAnchor = 'left';
+        dom.fakeWindow.dispatch('resize');
+        assert.equal(panel.style.transform, 'translate3d(76px, 358px, 0)');
+
+        // Custom user position is respected on resize
+        emitStorage('position', { x: 250, y: 120 });
+        assert.equal(panel.style.transform, 'translate3d(250px, 120px, 0)');
+        dom.fakeWindow.dispatch('resize');
+        assert.equal(panel.style.transform, 'translate3d(250px, 120px, 0)');
+
+        // Storage reset clears custom position
+        emitStorage(null, undefined);
+        assert.equal(panel.hidden, true);
+        toggleBtn.onClick();
+        assert.equal(panel.style.transform, 'translate3d(76px, 358px, 0)');
 
         teardown();
     } finally {
