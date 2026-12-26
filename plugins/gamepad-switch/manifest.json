@@ -1,7 +1,7 @@
 {
   "id": "scrmux.official.gamepad-switch",
   "name": "Switch Gamepad",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Virtual Switch Gamepad plugin for scrmux.",
   "author": "scrmux",
   "category": "input",

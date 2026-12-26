@@ -1,4 +1,4 @@
-.gs-virtual-gamepad {
+.switch-virtual-gamepad {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -13,26 +13,26 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-.gs-virtual-gamepad[hidden] {
+.switch-virtual-gamepad[hidden] {
     display: none;
 }
 
-.gs-pad-side {
+.switch-pad-side {
     pointer-events: auto;
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.gs-pad-side--left {
+.switch-pad-side--left {
     align-items: flex-start;
 }
 
-.gs-pad-side--right {
+.switch-pad-side--right {
     align-items: flex-end;
 }
 
-.gs-pad-center {
+.switch-pad-center {
     pointer-events: auto;
     display: flex;
     flex-direction: column;
@@ -41,28 +41,28 @@
     margin-bottom: 6px;
 }
 
-.gs-pad-row {
+.switch-pad-row {
     display: flex;
     gap: 10px;
     align-items: center;
 }
 
-.gs-pad-stick-row {
+.switch-pad-stick-row {
     display: flex;
     align-items: flex-end;
     gap: 10px;
 }
 
-.gs-pad-lower-left {
+.switch-pad-lower-left {
     padding-left: 26px;
 }
 
-.gs-pad-lower-right {
+.switch-pad-lower-right {
     padding-right: 26px;
 }
 
 /* Base Switch 2 Pro Controller charcoal button */
-.gs-pad-btn {
+.switch-pad-btn {
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -83,7 +83,7 @@
     transition: transform 0.06s ease, background-color 0.06s ease, border-color 0.06s ease;
 }
 
-.gs-pad-btn.active {
+.switch-pad-btn.active {
     background: rgba(235, 240, 248, 0.88);
     border-color: rgba(255, 255, 255, 0.9);
     color: #111318;
@@ -91,7 +91,7 @@
 }
 
 /* Shoulders: ZL / L / R / ZR */
-.gs-pad-shoulder {
+.switch-pad-shoulder {
     width: 72px;
     height: 34px;
     border-radius: 10px 10px 16px 16px;
@@ -99,7 +99,7 @@
     letter-spacing: 0.4px;
 }
 
-.gs-pad-trigger {
+.switch-pad-trigger {
     width: 76px;
     height: 36px;
     border-radius: 14px 14px 10px 10px;
@@ -109,7 +109,7 @@
 }
 
 /* L3 / R3 stick-click helper buttons */
-.gs-pad-click {
+.switch-pad-click {
     width: 36px;
     height: 26px;
     border-radius: 13px;
@@ -118,8 +118,8 @@
 }
 
 /* Switch 2 Center System Buttons */
-.gs-pad-sys-minus,
-.gs-pad-sys-plus {
+.switch-pad-sys-minus,
+.switch-pad-sys-plus {
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -127,13 +127,13 @@
     line-height: 1;
 }
 
-.gs-pad-sys-capture {
+.switch-pad-sys-capture {
     width: 34px;
     height: 34px;
     border-radius: 7px;
 }
 
-.gs-pad-sys-home {
+.switch-pad-sys-home {
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -141,7 +141,7 @@
     box-shadow: 0 0 0 2px rgba(24, 26, 31, 0.55), 0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
-.gs-pad-sys-c {
+.switch-pad-sys-c {
     width: 34px;
     height: 34px;
     border-radius: 7px;
@@ -151,7 +151,7 @@
 }
 
 /* Switch 2 ABXY Diamond (X top, Y left, A right, B bottom) */
-.gs-pad-abxy {
+.switch-pad-abxy {
     display: grid;
     grid-template-columns: repeat(3, 46px);
     grid-template-rows: repeat(3, 46px);
@@ -159,18 +159,18 @@
     place-items: center;
 }
 
-.gs-pad-abxy .gs-pad-btn {
+.switch-pad-abxy .switch-pad-btn {
     width: 46px;
     height: 46px;
     font-size: 16px;
 }
 
-.gs-pad-abxy .gs-btn-confirm {
+.switch-pad-abxy .switch-btn-confirm {
     border-color: rgba(255, 118, 108, 0.5);
 }
 
 /* Unified Cross D-Pad */
-.gs-dpad {
+.switch-dpad {
     display: grid;
     grid-template-columns: repeat(3, 38px);
     grid-template-rows: repeat(3, 38px);
@@ -178,7 +178,7 @@
     place-items: center;
 }
 
-.gs-dpad-center {
+.switch-dpad-center {
     width: 38px;
     height: 38px;
     background: rgba(24, 26, 31, 0.76);
@@ -188,7 +188,7 @@
     position: relative;
 }
 
-.gs-dpad-center::after {
+.switch-dpad-center::after {
     content: "";
     position: absolute;
     inset: 11px;
@@ -196,35 +196,35 @@
     background: rgba(255, 255, 255, 0.08);
 }
 
-.gs-dpad .gs-pad-btn {
+.switch-dpad .switch-pad-btn {
     width: 38px;
     height: 38px;
     font-size: 11px;
     box-shadow: none;
 }
 
-.gs-dpad .gs-dpad-up {
+.switch-dpad .switch-dpad-up {
     border-radius: 9px 9px 0 0;
     border-bottom: none;
 }
 
-.gs-dpad .gs-dpad-down {
+.switch-dpad .switch-dpad-down {
     border-radius: 0 0 9px 9px;
     border-top: none;
 }
 
-.gs-dpad .gs-dpad-left {
+.switch-dpad .switch-dpad-left {
     border-radius: 9px 0 0 9px;
     border-right: none;
 }
 
-.gs-dpad .gs-dpad-right {
+.switch-dpad .switch-dpad-right {
     border-radius: 0 9px 9px 0;
     border-left: none;
 }
 
 /* Switch 2 Thumbsticks with subtle left-blue / right-coral accent ring */
-.gs-stick-base {
+.switch-stick-base {
     width: 112px;
     height: 112px;
     border-radius: 50%;
@@ -236,20 +236,20 @@
     cursor: grab;
 }
 
-.gs-stick-base--left {
+.switch-stick-base--left {
     box-shadow: inset 0 0 0 2px rgba(72, 184, 255, 0.35), inset 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
-.gs-stick-base--right {
+.switch-stick-base--right {
     box-shadow: inset 0 0 0 2px rgba(255, 102, 92, 0.38), inset 0 4px 12px rgba(0, 0, 0, 0.45);
 }
 
-.gs-stick-base.active {
+.switch-stick-base.active {
     cursor: grabbing;
     border-color: rgba(255, 255, 255, 0.55);
 }
 
-.gs-stick-knob {
+.switch-stick-knob {
     width: 48px;
     height: 48px;
     border-radius: 50%;
@@ -270,56 +270,56 @@
 }
 
 @media (max-width: 760px) {
-    .gs-virtual-gamepad {
+    .switch-virtual-gamepad {
         padding: 10px 14px 14px;
     }
 
-    .gs-pad-side {
+    .switch-pad-side {
         gap: 10px;
     }
 
-    .gs-pad-lower-left {
+    .switch-pad-lower-left {
         padding-left: 10px;
     }
 
-    .gs-pad-lower-right {
+    .switch-pad-lower-right {
         padding-right: 10px;
     }
 
-    .gs-stick-base {
+    .switch-stick-base {
         width: 96px;
         height: 96px;
     }
 
-    .gs-stick-knob {
+    .switch-stick-knob {
         width: 42px;
         height: 42px;
     }
 
-    .gs-pad-abxy {
+    .switch-pad-abxy {
         grid-template-columns: repeat(3, 40px);
         grid-template-rows: repeat(3, 40px);
     }
 
-    .gs-pad-abxy .gs-pad-btn {
+    .switch-pad-abxy .switch-pad-btn {
         width: 40px;
         height: 40px;
         font-size: 14px;
     }
 
-    .gs-dpad {
+    .switch-dpad {
         grid-template-columns: repeat(3, 34px);
         grid-template-rows: repeat(3, 34px);
     }
 
-    .gs-dpad-center,
-    .gs-dpad .gs-pad-btn {
+    .switch-dpad-center,
+    .switch-dpad .switch-pad-btn {
         width: 34px;
         height: 34px;
     }
 
-    .gs-pad-shoulder,
-    .gs-pad-trigger {
+    .switch-pad-shoulder,
+    .switch-pad-trigger {
         width: 62px;
         height: 30px;
     }

@@ -3,7 +3,7 @@ import { definePlugin, PERMISSIONS } from '@scrmux/sdk';
 import GAMEPAD_CSS from './style.css';
 
 // Moonlight / XInput physical-position button bitmasks
-const GS_BTN = Object.freeze({
+const SWITCH_BTN = Object.freeze({
     UP: 0x0001,
     DOWN: 0x0002,
     LEFT: 0x0004,
@@ -24,22 +24,22 @@ const GS_BTN = Object.freeze({
 });
 
 const PHYSICAL_BTN_MAP = [
-    [0, GS_BTN.A],
-    [1, GS_BTN.B],
-    [2, GS_BTN.X],
-    [3, GS_BTN.Y],
-    [4, GS_BTN.LB],
-    [5, GS_BTN.RB],
-    [8, GS_BTN.BACK],
-    [9, GS_BTN.START],
-    [10, GS_BTN.L3],
-    [11, GS_BTN.R3],
-    [12, GS_BTN.UP],
-    [13, GS_BTN.DOWN],
-    [14, GS_BTN.LEFT],
-    [15, GS_BTN.RIGHT],
-    [16, GS_BTN.HOME],
-    [17, GS_BTN.CAPTURE],
+    [0, SWITCH_BTN.A],
+    [1, SWITCH_BTN.B],
+    [2, SWITCH_BTN.X],
+    [3, SWITCH_BTN.Y],
+    [4, SWITCH_BTN.LB],
+    [5, SWITCH_BTN.RB],
+    [8, SWITCH_BTN.BACK],
+    [9, SWITCH_BTN.START],
+    [10, SWITCH_BTN.L3],
+    [11, SWITCH_BTN.R3],
+    [12, SWITCH_BTN.UP],
+    [13, SWITCH_BTN.DOWN],
+    [14, SWITCH_BTN.LEFT],
+    [15, SWITCH_BTN.RIGHT],
+    [16, SWITCH_BTN.HOME],
+    [17, SWITCH_BTN.CAPTURE],
 ];
 
 const HOME_ICON_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 4.3 3.8 11.4a.8.8 0 0 0 .52 1.4H6.5v6.4c0 .44.36.8.8.8h3.4v-4.6h2.6V20h3.4c.44 0 .8-.36.8-.8v-6.4h2.18a.8.8 0 0 0 .52-1.4L12 4.3z"/></svg>`;
@@ -47,7 +47,7 @@ const CAPTURE_ICON_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="
 
 
 export default definePlugin({
-    id: 'scrmux.official.gamepad-gs',
+    id: 'scrmux.official.gamepad-switch',
 
     setup(ctx) {
         let enabled = false;
@@ -158,7 +158,7 @@ export default definePlugin({
         function makePadBtn(label, className, bit, triggerKey, htmlIcon = '') {
             const b = document.createElement('button');
             b.type = 'button';
-            b.className = `gs-pad-btn ${className || ''}`.trim();
+            b.className = `switch-pad-btn ${className || ''}`.trim();
             if (htmlIcon) {
                 b.innerHTML = htmlIcon;
                 b.setAttribute('aria-label', label);
@@ -172,9 +172,9 @@ export default definePlugin({
 
         function makeStick(isLeft) {
             const base = document.createElement('div');
-            base.className = `gs-stick-base ${isLeft ? 'gs-stick-base--left' : 'gs-stick-base--right'}`;
+            base.className = `switch-stick-base ${isLeft ? 'switch-stick-base--left' : 'switch-stick-base--right'}`;
             const knob = document.createElement('div');
-            knob.className = 'gs-stick-knob';
+            knob.className = 'switch-stick-knob';
             knob.textContent = isLeft ? 'L' : 'R';
             base.appendChild(knob);
 
@@ -274,37 +274,37 @@ export default definePlugin({
 
             ctx.ui.injectStyle(GAMEPAD_CSS);
             // 挂载到 #screen-container 内，进入全屏时虚拟手柄仍正常显示
-            const root = ctx.ui.createOverlay('gs-virtual-gamepad');
+            const root = ctx.ui.createOverlay('switch-virtual-gamepad');
             root.style.cssText = '';
 
             // Left Side (Switch 2 Pro): ZL/L -> Left Stick (+ L3) -> D-Pad
             const leftSide = document.createElement('div');
-            leftSide.className = 'gs-pad-side gs-pad-side--left';
+            leftSide.className = 'switch-pad-side switch-pad-side--left';
 
             const leftShoulders = document.createElement('div');
-            leftShoulders.className = 'gs-pad-row';
-            leftShoulders.appendChild(makePadBtn('ZL', 'gs-pad-trigger', 0, 'lt'));
-            leftShoulders.appendChild(makePadBtn('L', 'gs-pad-shoulder', GS_BTN.LB));
+            leftShoulders.className = 'switch-pad-row';
+            leftShoulders.appendChild(makePadBtn('ZL', 'switch-pad-trigger', 0, 'lt'));
+            leftShoulders.appendChild(makePadBtn('L', 'switch-pad-shoulder', SWITCH_BTN.LB));
 
             const leftStickRow = document.createElement('div');
-            leftStickRow.className = 'gs-pad-stick-row';
+            leftStickRow.className = 'switch-pad-stick-row';
             leftStickRow.appendChild(makeStick(true));
-            leftStickRow.appendChild(makePadBtn('L3', 'gs-pad-click', GS_BTN.L3));
+            leftStickRow.appendChild(makePadBtn('L3', 'switch-pad-click', SWITCH_BTN.L3));
 
             const dpadWrap = document.createElement('div');
-            dpadWrap.className = 'gs-pad-lower-left';
+            dpadWrap.className = 'switch-pad-lower-left';
             const dpad = document.createElement('div');
-            dpad.className = 'gs-dpad';
+            dpad.className = 'switch-dpad';
             dpad.appendChild(document.createElement('div'));
-            dpad.appendChild(makePadBtn('▲', 'gs-dpad-up', GS_BTN.UP));
+            dpad.appendChild(makePadBtn('▲', 'switch-dpad-up', SWITCH_BTN.UP));
             dpad.appendChild(document.createElement('div'));
-            dpad.appendChild(makePadBtn('◀', 'gs-dpad-left', GS_BTN.LEFT));
+            dpad.appendChild(makePadBtn('◀', 'switch-dpad-left', SWITCH_BTN.LEFT));
             const dpadCenter = document.createElement('div');
-            dpadCenter.className = 'gs-dpad-center';
+            dpadCenter.className = 'switch-dpad-center';
             dpad.appendChild(dpadCenter);
-            dpad.appendChild(makePadBtn('▶', 'gs-dpad-right', GS_BTN.RIGHT));
+            dpad.appendChild(makePadBtn('▶', 'switch-dpad-right', SWITCH_BTN.RIGHT));
             dpad.appendChild(document.createElement('div'));
-            dpad.appendChild(makePadBtn('▼', 'gs-dpad-down', GS_BTN.DOWN));
+            dpad.appendChild(makePadBtn('▼', 'switch-dpad-down', SWITCH_BTN.DOWN));
             dpad.appendChild(document.createElement('div'));
             dpadWrap.appendChild(dpad);
 
@@ -314,48 +314,48 @@ export default definePlugin({
 
             // Center Cluster (Switch 2 Pro): Top (- / +), Bottom (Capture / HOME / C)
             const centerGroup = document.createElement('div');
-            centerGroup.className = 'gs-pad-center';
+            centerGroup.className = 'switch-pad-center';
 
             const centerTop = document.createElement('div');
-            centerTop.className = 'gs-pad-row';
-            centerTop.appendChild(makePadBtn('−', 'gs-pad-sys-minus', GS_BTN.BACK));
-            centerTop.appendChild(makePadBtn('+', 'gs-pad-sys-plus', GS_BTN.START));
+            centerTop.className = 'switch-pad-row';
+            centerTop.appendChild(makePadBtn('−', 'switch-pad-sys-minus', SWITCH_BTN.BACK));
+            centerTop.appendChild(makePadBtn('+', 'switch-pad-sys-plus', SWITCH_BTN.START));
 
             const centerBottom = document.createElement('div');
-            centerBottom.className = 'gs-pad-row';
-            centerBottom.appendChild(makePadBtn('Capture', 'gs-pad-sys-capture', GS_BTN.CAPTURE, null, CAPTURE_ICON_SVG));
-            centerBottom.appendChild(makePadBtn('HOME', 'gs-pad-sys-home', GS_BTN.HOME, null, HOME_ICON_SVG));
-            centerBottom.appendChild(makePadBtn('C', 'gs-pad-sys-c', GS_BTN.C));
+            centerBottom.className = 'switch-pad-row';
+            centerBottom.appendChild(makePadBtn('Capture', 'switch-pad-sys-capture', SWITCH_BTN.CAPTURE, null, CAPTURE_ICON_SVG));
+            centerBottom.appendChild(makePadBtn('HOME', 'switch-pad-sys-home', SWITCH_BTN.HOME, null, HOME_ICON_SVG));
+            centerBottom.appendChild(makePadBtn('C', 'switch-pad-sys-c', SWITCH_BTN.C));
 
             centerGroup.appendChild(centerTop);
             centerGroup.appendChild(centerBottom);
 
             // Right Side (Switch 2 Pro): R/ZR -> Nintendo ABXY -> Right Stick (+ R3)
             const rightSide = document.createElement('div');
-            rightSide.className = 'gs-pad-side gs-pad-side--right';
+            rightSide.className = 'switch-pad-side switch-pad-side--right';
 
             const rightShoulders = document.createElement('div');
-            rightShoulders.className = 'gs-pad-row';
-            rightShoulders.appendChild(makePadBtn('R', 'gs-pad-shoulder', GS_BTN.RB));
-            rightShoulders.appendChild(makePadBtn('ZR', 'gs-pad-trigger', 0, 'rt'));
+            rightShoulders.className = 'switch-pad-row';
+            rightShoulders.appendChild(makePadBtn('R', 'switch-pad-shoulder', SWITCH_BTN.RB));
+            rightShoulders.appendChild(makePadBtn('ZR', 'switch-pad-trigger', 0, 'rt'));
 
             // Nintendo physical labels mapped to standard Moonlight/Xbox protocol positions
             // (matches backend gamepad_layout=nintendo)
             const abxy = document.createElement('div');
-            abxy.className = 'gs-pad-abxy';
+            abxy.className = 'switch-pad-abxy';
             abxy.appendChild(document.createElement('div'));
-            abxy.appendChild(makePadBtn('X', '', GS_BTN.Y));                // Top
+            abxy.appendChild(makePadBtn('X', '', SWITCH_BTN.Y));                // Top
             abxy.appendChild(document.createElement('div'));
-            abxy.appendChild(makePadBtn('Y', '', GS_BTN.X));                // Left
+            abxy.appendChild(makePadBtn('Y', '', SWITCH_BTN.X));                // Left
             abxy.appendChild(document.createElement('div'));
-            abxy.appendChild(makePadBtn('A', 'gs-btn-confirm', GS_BTN.B));  // Right
+            abxy.appendChild(makePadBtn('A', 'switch-btn-confirm', SWITCH_BTN.B));  // Right
             abxy.appendChild(document.createElement('div'));
-            abxy.appendChild(makePadBtn('B', '', GS_BTN.A));                // Bottom
+            abxy.appendChild(makePadBtn('B', '', SWITCH_BTN.A));                // Bottom
             abxy.appendChild(document.createElement('div'));
 
             const rightStickWrap = document.createElement('div');
-            rightStickWrap.className = 'gs-pad-stick-row gs-pad-lower-right';
-            rightStickWrap.appendChild(makePadBtn('R3', 'gs-pad-click', GS_BTN.R3));
+            rightStickWrap.className = 'switch-pad-stick-row switch-pad-lower-right';
+            rightStickWrap.appendChild(makePadBtn('R3', 'switch-pad-click', SWITCH_BTN.R3));
             rightStickWrap.appendChild(makeStick(false));
 
             rightSide.appendChild(rightShoulders);
