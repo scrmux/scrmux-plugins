@@ -452,14 +452,14 @@ export default definePlugin({
         );
 
         // 2. 暴露服务接口
-        ctx.services.register('gamepad:setVirtualOverlayVisible', (visible) => {
-            if (!overlayRoot) buildVirtualGamepadOverlay();
-            overlayRoot.hidden = !visible;
-        });
+        // ctx.services.register('switch-gamepad:setVirtualOverlayVisible', (visible) => {
+        //     if (!overlayRoot) buildVirtualGamepadOverlay();
+        //     overlayRoot.hidden = !visible;
+        // });
 
         // 3. 认领工具栏按钮
         const btn = ctx.ui.addButton({
-            id: 'gamestreamGamepadToggleBtn',
+            id: 'switchGamepadToggleBtn',
             onClick: () => gamepadMode.toggle(),
         });
         btn.setAttribute('aria-pressed', 'false');
