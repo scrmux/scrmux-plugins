@@ -1,0 +1,436 @@
+/* plugins/android-tv-remote/style.css */
+
+.scrmux-tv-remote-overlay {
+    z-index: 38 !important;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scrmux-tv-remote-panel {
+    --tv-scale: 1;
+    --tv-opacity: 0.9;
+    --tv-bg: var(--scrmux-tb-bg, rgba(20, 22, 28, 0.88));
+    --tv-backdrop: var(--scrmux-tb-backdrop, blur(12px));
+    --tv-border: var(--scrmux-tb-border, 1px solid rgba(255, 255, 255, 0.14));
+    --tv-radius: var(--scrmux-tb-radius, 16px);
+    --tv-shadow: var(--scrmux-tb-shadow, 0 12px 32px rgba(0, 0, 0, 0.45));
+    --tv-btn-bg: var(--scrmux-tb-btn-bg, rgba(255, 255, 255, 0.09));
+    --tv-btn-border: var(--scrmux-tb-btn-border, 1px solid rgba(255, 255, 255, 0.12));
+    --tv-btn-color: var(--scrmux-tb-btn-color, #f4f6fb);
+    --tv-btn-hover: var(--scrmux-tb-btn-hover-bg, rgba(255, 255, 255, 0.16));
+    --tv-accent: var(--scrmux-tb-btn-active-bg, #3b82f6);
+    --tv-accent-color: var(--scrmux-tb-btn-active-color, #ffffff);
+    --tv-sep: var(--scrmux-tb-sep-color, rgba(255, 255, 255, 0.14));
+    --tv-fold-accent: var(--scrmux-tb-fold-accent, var(--tv-accent));
+    --tv-muted: rgba(244, 246, 251, 0.68);
+    --tv-danger: #ef4444;
+
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: calc(228px * var(--tv-scale));
+    max-width: calc(100vw - 20px);
+    padding: calc(10px * var(--tv-scale));
+    border-radius: var(--tv-radius);
+    border: var(--tv-border);
+    background: var(--tv-bg);
+    backdrop-filter: var(--tv-backdrop);
+    -webkit-backdrop-filter: var(--tv-backdrop);
+    box-shadow: var(--tv-shadow);
+    color: var(--tv-btn-color);
+    opacity: var(--tv-opacity);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    box-sizing: border-box;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    z-index: 38;
+    transition: opacity 140ms ease, box-shadow 140ms ease;
+}
+
+.scrmux-tv-remote-panel[hidden] {
+    display: none !important;
+}
+
+.scrmux-tv-remote-panel.is-dragging {
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+}
+
+.scrmux-tv-remote-panel.is-collapsed {
+    width: auto;
+    min-width: calc(188px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-panel.is-collapsed .scrmux-tv-remote-body {
+    display: none;
+}
+
+.scrmux-tv-remote-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 2px calc(8px * var(--tv-scale));
+    cursor: grab;
+    touch-action: none;
+}
+
+.scrmux-tv-remote-panel.is-dragging .scrmux-tv-remote-header {
+    cursor: grabbing;
+}
+
+.scrmux-tv-remote-panel.is-collapsed .scrmux-tv-remote-header {
+    padding-bottom: 2px;
+}
+
+.scrmux-tv-remote-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    color: var(--tv-muted);
+    font-size: calc(11px * var(--tv-scale));
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.scrmux-tv-remote-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.scrmux-tv-remote-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.scrmux-tv-remote-icon {
+    width: calc(18px * var(--tv-scale));
+    height: calc(18px * var(--tv-scale));
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.scrmux-tv-remote-icon-sm {
+    width: calc(14px * var(--tv-scale));
+    height: calc(14px * var(--tv-scale));
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.scrmux-tv-remote-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: var(--tv-btn-border);
+    background: var(--tv-btn-bg);
+    color: var(--tv-btn-color);
+    border-radius: calc(var(--tv-radius) * 0.65);
+    min-width: calc(44px * var(--tv-scale));
+    min-height: calc(44px * var(--tv-scale));
+    padding: 0;
+    font-size: calc(12px * var(--tv-scale));
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 80ms ease, background 100ms ease, border-color 100ms ease, color 100ms ease;
+}
+
+.scrmux-tv-remote-btn:hover {
+    background: var(--tv-btn-hover);
+}
+
+.scrmux-tv-remote-btn:focus-visible,
+.scrmux-tv-remote-touchpad:focus-visible {
+    outline: 2px solid var(--tv-accent);
+    outline-offset: 2px;
+}
+
+.scrmux-tv-remote-btn:active,
+.scrmux-tv-remote-btn.is-pressed {
+    background: var(--tv-accent);
+    border-color: var(--tv-accent);
+    color: var(--tv-accent-color);
+    transform: scale(0.94);
+}
+
+.scrmux-tv-remote-hdr-btn {
+    min-width: calc(26px * var(--tv-scale));
+    min-height: calc(26px * var(--tv-scale));
+    width: calc(26px * var(--tv-scale));
+    height: calc(26px * var(--tv-scale));
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--tv-muted);
+}
+
+.scrmux-tv-remote-hdr-btn:hover {
+    background: var(--tv-btn-hover);
+    color: var(--tv-btn-color);
+}
+
+.scrmux-tv-remote-hdr-btn.is-active {
+    background: var(--tv-accent);
+    color: var(--tv-accent-color);
+}
+
+.scrmux-tv-remote-close-btn:hover {
+    background: rgba(239, 68, 68, 0.28);
+    color: #fecaca;
+}
+
+.scrmux-tv-remote-body {
+    display: flex;
+    flex-direction: column;
+    gap: calc(8px * var(--tv-scale));
+    border-top: 1px solid var(--tv-sep);
+    padding-top: calc(8px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-mode-bar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--tv-sep);
+}
+
+.scrmux-tv-remote-mode-btn {
+    min-height: calc(28px * var(--tv-scale));
+    min-width: 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--tv-muted);
+    border-radius: 7px;
+    font-size: calc(11px * var(--tv-scale));
+    padding: 0 6px;
+}
+
+.scrmux-tv-remote-mode-btn.is-active {
+    background: var(--tv-accent);
+    color: var(--tv-accent-color);
+    border-color: transparent;
+}
+
+.scrmux-tv-remote-cross {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(7px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-cross[hidden],
+.scrmux-tv-remote-touchpad[hidden],
+.scrmux-tv-remote-extra[hidden],
+.scrmux-tv-remote-numpad[hidden] {
+    display: none !important;
+}
+
+.scrmux-tv-remote-ok {
+    background: rgba(59, 130, 246, 0.24);
+    border-color: rgba(147, 197, 253, 0.45);
+    border-radius: 999px;
+    font-size: calc(13px * var(--tv-scale));
+    letter-spacing: 0.03em;
+}
+
+.scrmux-tv-remote-touchpad {
+    position: relative;
+    height: calc(152px * var(--tv-scale));
+    border-radius: calc(var(--tv-radius) * 0.85);
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0.22));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    touch-action: none;
+    cursor: pointer;
+}
+
+.scrmux-tv-remote-touchpad-hint {
+    font-size: calc(10.5px * var(--tv-scale));
+    font-weight: 500;
+    color: var(--tv-muted);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    text-align: center;
+    padding: 0 12px;
+}
+
+.scrmux-tv-remote-tp-arrow {
+    position: absolute;
+    color: var(--tv-muted);
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 90ms ease, color 90ms ease, transform 90ms ease;
+}
+
+.scrmux-tv-remote-tp-arrow.is-active {
+    color: var(--tv-accent);
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.scrmux-tv-remote-tp-up { top: 8px; left: 50%; transform: translateX(-50%); }
+.scrmux-tv-remote-tp-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.scrmux-tv-remote-tp-left { left: 8px; top: 50%; transform: translateY(-50%); }
+.scrmux-tv-remote-tp-right { right: 8px; top: 50%; transform: translateY(-50%); }
+
+.scrmux-tv-remote-tp-up.is-active { transform: translateX(-50%) scale(1.2); }
+.scrmux-tv-remote-tp-down.is-active { transform: translateX(-50%) scale(1.2); }
+.scrmux-tv-remote-tp-left.is-active { transform: translateY(-50%) scale(1.2); }
+.scrmux-tv-remote-tp-right.is-active { transform: translateY(-50%) scale(1.2); }
+
+.scrmux-tv-remote-ripple {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    margin-left: -17px;
+    margin-top: -17px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.38);
+    border: 1px solid rgba(191, 219, 254, 0.72);
+    pointer-events: none;
+    transform: scale(0.35);
+    opacity: 0.9;
+    animation: scrmux-tv-remote-ripple-anim 340ms ease-out forwards;
+}
+
+@keyframes scrmux-tv-remote-ripple-anim {
+    to {
+        transform: scale(2.1);
+        opacity: 0;
+    }
+}
+
+.scrmux-tv-remote-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(7px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-row .scrmux-tv-remote-btn {
+    min-height: calc(38px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-section-toggles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(6px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-extra-toggle {
+    min-height: calc(28px * var(--tv-scale));
+    min-width: 0;
+    width: 100%;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--tv-sep);
+    color: var(--tv-muted);
+    font-size: calc(11px * var(--tv-scale));
+    padding: 0 6px;
+}
+
+.scrmux-tv-remote-extra-toggle[aria-expanded='true'] {
+    border-color: var(--tv-fold-accent);
+    color: var(--tv-btn-color);
+    background: rgba(59, 130, 246, 0.14);
+}
+
+.scrmux-tv-remote-numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(6px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-numpad .scrmux-tv-remote-btn {
+    min-height: calc(38px * var(--tv-scale));
+    font-size: calc(14px * var(--tv-scale));
+    font-variant-numeric: tabular-nums;
+}
+
+.scrmux-tv-remote-numpad-action {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--tv-muted);
+}
+
+.scrmux-tv-remote-numpad-enter {
+    background: rgba(59, 130, 246, 0.22);
+    border-color: rgba(147, 197, 253, 0.4);
+    color: var(--tv-btn-color);
+}
+
+.scrmux-tv-remote-extra {
+    display: flex;
+    flex-direction: column;
+    gap: calc(7px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-extra-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(7px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-extra-row .scrmux-tv-remote-btn {
+    min-height: calc(36px * var(--tv-scale));
+    font-size: calc(11px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-extra-bottom {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: calc(7px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-extra-bottom .scrmux-tv-remote-btn {
+    min-height: calc(34px * var(--tv-scale));
+}
+
+.scrmux-tv-remote-power-btn:hover {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: rgba(239, 68, 68, 0.55);
+}
+
+.scrmux-tv-remote-power-btn.is-pressed {
+    background: var(--tv-danger);
+    border-color: var(--tv-danger);
+}
+
+/* Safe-area probe element (invisible, measured for notch/home-indicator insets) */
+.scrmux-tv-remote-safe-probe {
+    position: fixed;
+    inset: 0;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    pointer-events: none;
+    visibility: hidden;
+    z-index: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scrmux-tv-remote-panel,
+    .scrmux-tv-remote-btn,
+    .scrmux-tv-remote-tp-arrow {
+        transition: none;
+    }
+    .scrmux-tv-remote-ripple {
+        animation: none;
+        opacity: 0.45;
+    }
+}
