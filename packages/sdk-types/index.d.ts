@@ -143,6 +143,7 @@ declare module '@scrmux/sdk' {
     export type RemoteAbilityName =
         | 'can_clipboard'
         | 'can_uhid'
+        | 'can_gamepad'
         | 'can_input'
         | 'can_audio'
         | 'can_video'
@@ -171,6 +172,7 @@ declare module '@scrmux/sdk' {
         isPlatformOther(): boolean;
         canClipboard(): boolean;
         canUhid(): boolean;
+        canGamepad(): boolean;
         canInput(): boolean;
         canShell(): boolean;
         canAudio(): boolean;
