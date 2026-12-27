@@ -1,8 +1,8 @@
 {
   "id": "scrmux.official.gamepad-gs",
-  "name": "GameStream Virtual & Physical Gamepad (Deprecated)",
-  "version": "1.0.1",
-  "description": "XInput gamepad emulation supporting both on-screen virtual controls and physical Web Gamepad API controllers.",
+  "name": "GameStream Gamepad (Deprecated)",
+  "version": "1.0.2",
+  "description": "Please move to scrmux.official.gamepad",
   "author": "scrmux",
   "category": "input",
   "entry": "./index.js",
