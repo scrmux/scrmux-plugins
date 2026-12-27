@@ -173,7 +173,7 @@ export const GAMEPAD_LAYOUTS = Object.freeze({
         },
         centerRows: [
             [
-                { label: '−', className: 'gp-sys-round gp-sys-symbol', bit: GAMEPAD_BTN.BACK },
+                { label: '-', className: 'gp-sys-round gp-sys-symbol', bit: GAMEPAD_BTN.BACK },
                 { label: '+', className: 'gp-sys-round gp-sys-symbol', bit: GAMEPAD_BTN.START },
             ],
             [
@@ -193,12 +193,25 @@ export const GAMEPAD_LAYOUT_LIST = Object.freeze([
 ]);
 
 /**
+ * @typedef {'xbox' | 'playstation' | 'switch'} GamepadLayoutId
+ *
+ * @typedef {Object} GamepadConfig
+ * @property {GamepadLayoutId} layout
+ * @property {boolean} showOverlay
+ * @property {boolean} floatingSticks
+ * @property {number} opacity
+ * @property {number} scale
+ * @property {number} deadzone
+ */
+
+/**
  * 读取并校验完整配置对象
- * @param {Record<string, any> | null | undefined} raw
+ * @param {Record<string, any> | null | undefined} [raw]
+ * @returns {GamepadConfig}
  */
 export function resolveGamepadConfig(raw = {}) {
     const layout = raw?.layout && GAMEPAD_LAYOUTS[raw.layout] ? raw.layout : DEFAULT_CONFIG.layout;
-    raw?.floatingSticks !== undefined ? Boolean(raw.floatingSticks) : DEFAULT_CONFIG.floatingSticks;
+    const floatingSticks = raw?.floatingSticks !== undefined ? Boolean(raw.floatingSticks) : DEFAULT_CONFIG.floatingSticks;
     const showOverlay = raw?.showOverlay !== undefined ? Boolean(raw.showOverlay) : DEFAULT_CONFIG.showOverlay;
     const clampNum = (val, min, max, fallback) => {
         const n = Number(val);
@@ -207,6 +220,7 @@ export function resolveGamepadConfig(raw = {}) {
 
     return {
         layout,
+        floatingSticks,
         showOverlay,
         opacity: clampNum(raw?.opacity, 0.25, 1, DEFAULT_CONFIG.opacity),
         scale: clampNum(raw?.scale, 0.75, 1.25, DEFAULT_CONFIG.scale),
