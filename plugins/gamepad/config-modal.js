@@ -6,7 +6,7 @@ import { GAMEPAD_LAYOUT_LIST } from './layouts.js';
  * @param {{
  *   createOverlay: (className: string) => HTMLElement,
  *   signal: AbortSignal,
- *   getConfig: () => import('./layouts.js').DEFAULT_CONFIG,
+ *   getConfig: () => import('./layouts.js').GamepadConfig,
  *   onPatch: (patch: Record<string, any>) => void,
  *   onReset: () => void,
  * }} deps
