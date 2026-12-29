@@ -1,14 +1,14 @@
 {
   "id": "scrmux.theme.cutecat",
   "name": "CuteCat Neko TV",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Kawaii twilight-purple neko TV theme for status overlays and floating toolbar.",
   "author": "scrmux",
   "category": "theme",
   "scope": "global",
   "exclusiveSlots": [
     "status-overlay",
-    "toolbar-theme"
+    "theme"
   ],
   "entry": "./index.js",
   "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%232a2042'/><stop offset='100%25' stop-color='%23151122'/></linearGradient></defs><rect x='2' y='2' width='60' height='60' rx='16' fill='url(%23bg)' stroke='%23ffb3d1' stroke-opacity='0.45' stroke-width='2'/><path d='M18 25 L14 11 C13.5 9 16 8 17.5 9.5 L27 18 Z' fill='%23ffb3d1'/><path d='M46 25 L50 11 C50.5 9 48 8 46.5 9.5 L37 18 Z' fill='%23ffb3d1'/><rect x='13' y='18' width='38' height='30' rx='11' fill='%232e2647' stroke='%23ffb3d1' stroke-width='2.2'/><rect x='17' y='22' width='30' height='22' rx='7' fill='%23171224'/><ellipse cx='22' cy='37' rx='2.8' ry='1.6' fill='%23ff85b3' opacity='0.65'/><ellipse cx='42' cy='37' rx='2.8' ry='1.6' fill='%23ff85b3' opacity='0.65'/><path d='M22 33 Q25 28.5 28 33' stroke='%239be7ff' stroke-width='2.2' stroke-linecap='round' fill='none'/><path d='M36 33 Q39 28.5 42 33' stroke='%239be7ff' stroke-width='2.2' stroke-linecap='round' fill='none'/><path d='M29.5 36.5 Q32 39.5 34.5 36.5' stroke='%23ffb3d1' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M32 11 C31 9 28 9.5 28 11.5 C28 13.5 32 15.8 32 15.8 C32 15.8 36 13.5 36 11.5 C36 9.5 33 9 32 11 Z' fill='%23ff85b3'/><rect x='21' y='49' width='7' height='3.5' rx='1.75' fill='%23ffb3d1'/><rect x='36' y='49' width='7' height='3.5' rx='1.75' fill='%23ffb3d1'/></svg>",

@@ -268,3 +268,15 @@ body .scrmux-tbe-backdrop .scrmux-tbe-done-btn {
 body .scrmux-tbe-backdrop .scrmux-tbe-done-btn:hover {
     background: #ffa3c4;
 }
+
+body .scrmux-tbe-backdrop .scrmux-tbe-grid-select { 
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(191, 163, 167, 0.55);
+    color: #5c3a42;
+    color-scheme: light;
+}
+
+body .scrmux-tbe-backdrop .scrmux-tbe-grid-select option {
+    background-color: #ffffff;
+    color: #5c3a42;
+}
